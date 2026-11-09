@@ -1,0 +1,11 @@
+node_modules/
+.npm-cache/
+docs/checks/
+.env
+.env.*
+!.env.example
+data/
+uploads/
+coverage/
+*.log
+.DS_Store

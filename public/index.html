@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>MyMenu | A little inspiration for your week</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/sample-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="MyMenu home"><span class="brand-mark" aria-hidden="true">✦</span> MyMenu</a>
+      <nav aria-label="Main navigation"><a href="#sample-menu">Sample menu</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">YOUR KITCHEN, YOUR PICKS</p>
+        <h1 id="page-title">Good meals.<br>A little less deciding.</h1>
+        <p>MyMenu helps you keep the dishes you already know how to cook in one place, then choose what fits your week.</p>
+        <a class="button" href="#sample-menu">Explore the sample menu <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="intro-art" aria-hidden="true">🍽️</div>
+    </section>
+
+    <section id="sample-menu" aria-labelledby="menu-title">
+      <p class="eyebrow">A TASTE OF MYMENU</p>
+      <h2 id="menu-title">A few familiar favourites</h2>
+      <p class="muted">Explore these example dishes. Preparation times are illustrative estimates.</p>
+      <div id="menu-controls" class="toolbar" hidden>
+        <div class="field">
+          <label for="dish-search">Search by dish name</label>
+          <input id="dish-search" type="search" placeholder="Try pasta or curry" autocomplete="off" aria-controls="dish-grid">
+        </div>
+        <div class="field">
+          <label for="time-filter">Total preparation time</label>
+          <select id="time-filter" aria-controls="dish-grid" aria-describedby="filter-note">
+            <option value="all">All dishes</option>
+            <option value="under30">Under 30 minutes</option>
+            <option value="30to60">30 to 60 minutes</option>
+            <option value="over60">Over 60 minutes</option>
+            <option value="unknown">Time not provided</option>
+          </select>
+        </div>
+      </div>
+      <p id="filter-note" class="filter-note">Dishes without an estimate appear in “All dishes” and “Time not provided.”</p>
+      <p id="result-count" class="muted" role="status" aria-live="polite" aria-atomic="true"></p>
+      <noscript><p>The sample dishes are listed below. Enable JavaScript to search and filter them.</p></noscript>
+
+      <!-- Real HTML keeps the sample readable even when JavaScript is disabled. -->
+      <div id="dish-grid" class="dish-grid">
+        <article class="dish-card" data-prep-minutes="25">
+          <div class="dish-art" aria-hidden="true">🍝</div>
+          <div class="dish-body"><h3>Garlic tomato pasta</h3><p>Bright tomatoes, garlic, and a little parmesan.</p><span class="time-badge">25 min total</span></div>
+        </article>
+        <article class="dish-card" data-prep-minutes="18">
+          <div class="dish-art" aria-hidden="true">🍚</div>
+          <div class="dish-body"><h3>Egg fried rice</h3><p>A quick favourite for leftover rice.</p><span class="time-badge">18 min total</span></div>
+        </article>
+        <article class="dish-card" data-prep-minutes="40">
+          <div class="dish-art" aria-hidden="true">🥘</div>
+          <div class="dish-body"><h3>Chickpea curry</h3><p>Cozy, budget-friendly, and great for leftovers.</p><span class="time-badge">40 min total</span></div>
+        </article>
+        <article class="dish-card" data-prep-minutes="90">
+          <div class="dish-art" aria-hidden="true">🥔</div>
+          <div class="dish-body"><h3>Baked potatoes</h3><p>A familiar favourite with time for the oven.</p><span class="time-badge">90 min total</span></div>
+        </article>
+        <article class="dish-card" data-prep-minutes="">
+          <div class="dish-art" aria-hidden="true">🌮</div>
+          <div class="dish-body"><h3>Veggie quesadillas</h3><p>Crisp tortillas with vegetables and cheese.</p><span class="time-badge unknown">Time not provided</span></div>
+        </article>
+        <article class="dish-card" data-prep-minutes="55">
+          <div class="dish-art" aria-hidden="true">🍋</div>
+          <div class="dish-body"><h3>Lemon chicken rice</h3><p>A simple dinner with a fresh lemon finish.</p><span class="time-badge">55 min total</span></div>
+        </article>
+      </div>
+      <div id="empty-state" class="empty-state" hidden><h3>No dishes match</h3><p>Try another name or preparation-time filter.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>MyMenu · SOEN 287</p><p>This public sample is read-only. Personal menus and accounts are coming later.</p></footer>
+</body>
+</html>
