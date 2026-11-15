@@ -1,9 +1,9 @@
 'use strict';
 
 // Keep references to the existing HTML. No account data or browser storage yet.
-const searchInput = document.querySelector('#dish-search');
-const timeFilter = document.querySelector('#time-filter');
-const cards = [...document.querySelectorAll('.dish-card')];
+const searchInput = document.querySelector('#dish-search'); //gets the input in the search bar
+const timeFilter = document.querySelector('#time-filter'); //gets the input of the dropdown menu
+const cards = [...document.querySelectorAll('.dish-card')]; //gets all of the cards and sets them in an array
 const resultCount = document.querySelector('#result-count');
 const emptyState = document.querySelector('#empty-state');
 
