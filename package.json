@@ -5,14 +5,23 @@
   "description": "A personal menu and weekly meal planner for SOEN 287.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check public/js/sample-menu.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "check": "node scripts/check.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "seed:demo": "node --env-file-if-exists=.env scripts/seed-demo.js"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.9"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "session-file-store": "^1.5.0",
+    "sharp": "^0.35.6"
   }
 }

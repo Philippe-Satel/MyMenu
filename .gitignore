@@ -1,6 +1,8 @@
 node_modules/
 .npm-cache/
 docs/checks/
+tests/.runtime-*/
+tmp/
 .env
 .env.*
 !.env.example
