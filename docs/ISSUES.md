@@ -3,6 +3,7 @@
 The intended local application features are implemented and verified. Submission is December 3; Philippe's assigned demo is December 8.
 
 - Philippe should review the app and five-page report draft.
+- GitHub export awaits explicit approval. Automatic approval review rejected the attempted push of the completed source/history to https://github.com/Philippe-Satel/MyMenu. Nothing was pushed. Do not retry without authorization addressing that destination and payload.
 - Philippe explicitly deferred hosting until a later session together. Deployment configuration is prepared. That later session needs an authorized account, review of charges, and hosted persistence checks.
 - Test a real phone and second browser.
 - Run the proposed volunteer pilot and record only actual findings.

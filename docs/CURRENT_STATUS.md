@@ -27,6 +27,8 @@ Philippe confirmed submission is December 3 and his demo is December 8. He autho
 
 The origin is https://github.com/Philippe-Satel/MyMenu.git. Existing HTML annotations and user edits were preserved while adding navigation. One server process owns each DATA_DIR. Stop it before using seed:demo or manual data maintenance. The new implementation uses no personal localStorage or SQL database.
 
+The application and verification materials are saved in local Git commits. Fetching the existing remote succeeded and showed no incoming commits. Automatic approval review rejected a push of the completed source/history because explicit user authorization for that payload/destination and verified repository ownership were not established. Nothing was pushed. Ask Philippe for explicit approval before attempting that GitHub export again. Private runtime data, photos, sessions, local configuration, caches, and generated QA images are excluded from Git.
+
 ## Remaining external or human work
 
 - Review the completed interface and PDF report content.
