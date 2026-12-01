@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>Your menu | MyMenu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner app-header">
+      <a class="brand" href="/app" aria-label="MyMenu dashboard"><span class="brand-mark" aria-hidden="true">✦</span> MyMenu</a>
+      <nav class="app-nav" aria-label="Main navigation"><a id="menu-link" class="is-active" href="#menu" aria-current="page">My menu</a><a id="planner-link" href="#planner">Weekly planner</a></nav>
+      <button id="logout" class="button button-quiet" type="button">Log out</button>
+    </div>
+  </header>
+  <main id="main" class="page-shell dashboard">
+    <div class="dashboard-intro"><div><p class="eyebrow">YOUR KITCHEN, YOUR PICKS</p><h1>What sounds good today?</h1><p class="muted">Your familiar favourites, with a little room to plan.</p></div><p id="account-email" class="account-email"></p></div>
+    <div id="page-message" class="page-message" role="status" aria-live="polite">Loading your menu…</div>
+    <button id="retry-load" class="button button-outline" type="button" hidden>Try loading again</button>
+    <div id="workspace" hidden>
+      <section class="next-meal" aria-labelledby="next-title"><div><p class="eyebrow">COMING UP</p><h2 id="next-title">Next planned meal</h2><div id="next-meal-content"></div></div><a class="button button-light" href="#planner">Open planner</a></section>
+
+      <section id="menu-view" class="view" aria-labelledby="menu-title">
+        <div class="section-heading"><div><p class="eyebrow">THE GOOD STUFF</p><h2 id="menu-title">Your personal menu</h2><p id="dish-count" class="muted"></p></div><button id="add-dish" class="button button-primary" type="button">Add a dish</button></div>
+        <div id="private-controls" class="toolbar"><div class="field"><label for="dish-search">Search by dish name</label><input id="dish-search" type="search" placeholder="Try pasta or curry" autocomplete="off" aria-controls="dish-grid"></div><div class="field"><label for="time-filter">Total preparation time</label><select id="time-filter" aria-controls="dish-grid" aria-describedby="filter-note"><option value="all">All dishes</option><option value="under30">Under 30 minutes</option><option value="30to60">30 to 60 minutes</option><option value="over60">Over 60 minutes</option><option value="unknown">Time not provided</option></select></div></div>
+        <p id="filter-note" class="filter-note">Dishes without an estimate appear in “All dishes” and “Time not provided.”</p>
+        <p id="result-count" class="muted" role="status" aria-live="polite"></p>
+        <div id="dish-grid" class="dish-grid"></div>
+      </section>
+
+      <section id="planner-view" class="view" aria-labelledby="planner-title" hidden>
+        <div class="section-heading"><div><p class="eyebrow">GIVE YOUR WEEK SOME SHAPE</p><h2 id="planner-title">Weekly planner</h2><p class="muted">Choose your meals. Keep the details as simple as you like.</p></div><button id="today-button" class="button button-outline" type="button">This week</button></div>
+        <div class="planner-panel">
+          <div class="week-navigation"><button id="previous-week" class="button button-outline" type="button" aria-label="Previous week">Previous</button><h3 id="week-label"></h3><button id="next-week" class="button button-outline" type="button" aria-label="Next week">Next</button></div>
+          <div id="day-picker" class="day-picker" aria-label="Choose a day"></div>
+          <div class="planner-layout"><section aria-labelledby="selected-day-heading"><h3 id="selected-day-heading"></h3><div id="plan-slots" class="plan-slots"></div></section>
+            <aside class="form-panel plan-form-panel" aria-labelledby="plan-form-title">
+              <h3 id="plan-form-title">Plan a meal</h3><p id="plan-edit-note" class="muted"></p>
+              <form id="plan-form">
+                <div class="field"><label for="plan-date">Date</label><input id="plan-date" name="date" type="date" min="2000-01-01" max="2100-12-31" required></div>
+                <div class="field"><label for="plan-slot">Meal slot</label><select id="plan-slot" name="slot"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></div>
+                <div class="field"><label for="plan-dish">Saved dish</label><select id="plan-dish" name="dishId" required></select></div>
+                <div class="field"><label for="plan-time">Eating time <span class="optional">Optional</span></label><input id="plan-time" name="eatingTime" type="time"></div>
+                <p id="plan-start-hint" class="field-hint" aria-live="polite"></p><p class="field-hint">One dish per meal slot. Saving to an occupied slot asks you to replace it.</p>
+                <p id="plan-form-message" class="form-message" role="status"></p>
+                <div class="form-actions"><button id="plan-submit" class="button button-primary" type="submit">Save meal</button><button id="new-plan" class="button button-quiet" type="button">Clear form</button><button id="remove-plan" class="button button-quiet danger-text" type="button" hidden>Remove meal</button></div>
+              </form>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript><p>Your personal menu needs JavaScript. Enable it and reload this page.</p></noscript>
+  </main>
+  <footer class="site-footer"><p>MyMenu · Your own dishes, your own pace.</p><a href="/">Public sample menu</a></footer>
+
+  <dialog id="dish-dialog" class="dish-dialog" aria-labelledby="dish-form-title">
+    <div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="dish-form-title">Add a dish</h2></div><button id="close-dish" class="button button-quiet" type="button" aria-label="Close dish form">Close</button></div>
+    <p class="muted">Start with a name. Everything else can wait.</p>
+    <form id="dish-form">
+      <div class="field"><label for="dish-name">Dish name <span class="required">Required</span></label><input id="dish-name" name="name" type="text" maxlength="80" required placeholder="e.g. Garlic tomato pasta"></div>
+      <div class="field"><label for="dish-description">Description <span class="optional">Optional</span></label><textarea id="dish-description" name="description" rows="2" maxlength="240" placeholder="A little reminder of what makes it good"></textarea></div>
+      <div class="field"><label for="dish-time">Total preparation time <span class="optional">Optional</span></label><div class="input-suffix"><input id="dish-time" name="prepMinutes" type="number" min="1" max="1440" step="1" placeholder="e.g. 25"><span>minutes</span></div><p class="field-hint">Include cooking and waiting time. Leave blank if you do not have an estimate.</p></div>
+      <div class="field"><label for="dish-photo">Photo <span class="optional">Optional</span></label><input id="dish-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint"><p id="photo-hint" class="field-hint">JPG, PNG, or WebP, up to 5 MB and 25 megapixels. Your photo stays private.</p><img id="photo-preview" class="photo-preview" alt="Dish photo preview" hidden><label id="remove-photo-wrap" class="checkbox-row" hidden><input id="remove-photo" name="removePhoto" type="checkbox" value="true"> Remove current photo</label></div>
+      <details class="recipe-fields"><summary>Ingredients and cooking instructions <span class="optional">Optional</span></summary><div class="field"><label for="dish-ingredients">Ingredients</label><textarea id="dish-ingredients" name="ingredients" rows="4" maxlength="5000" placeholder="One ingredient per line"></textarea></div><div class="field"><label for="dish-instructions">Cooking instructions</label><textarea id="dish-instructions" name="instructions" rows="5" maxlength="10000" placeholder="The steps you want to remember"></textarea></div></details>
+      <p id="dish-form-message" class="form-message" role="status"></p>
+      <div class="form-actions"><button id="dish-submit" class="button button-primary" type="submit">Add dish</button><button id="cancel-dish" class="button button-outline" type="button">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">Confirm change</h2><p id="confirm-copy"></p><div class="form-actions"><button id="confirm-yes" class="button button-primary" type="button">Confirm</button><button id="confirm-no" class="button button-outline" type="button">Cancel</button></div></dialog>
+</body>
+</html>

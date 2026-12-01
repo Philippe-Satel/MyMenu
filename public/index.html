@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<!-- ==================== HEAD: page settings (not visible) ==================== -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,32 +8,45 @@
   <title>MyMenu | A little inspiration for your week</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/app.css">
   <script src="/js/sample-menu.js" defer></script>
 </head>
+<!-- ==================== BODY: everything the visitor sees ==================== -->
 <body>
+  <!-- ===== Skip link: lets keyboard users jump past the header ===== -->
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER: logo and navigation ===== -->
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="MyMenu home"><span class="brand-mark" aria-hidden="true">✦</span> MyMenu</a>
-      <nav aria-label="Main navigation"><a href="#sample-menu">Sample menu</a></nav>
+      <nav aria-label="Main navigation"><a href="#sample-menu">Sample menu</a><a href="/login.html">Log in</a><a class="button" href="/register.html">Get started</a></nav>
     </div>
   </header>
 
+  <!-- ===== MAIN: the page's central content ===== -->
   <main id="main" class="page-shell">
+
+    <!-- ---------- INTRO SECTION: big title and "Explore" button ---------- -->
     <section class="intro" aria-labelledby="page-title">
       <div>
         <p class="eyebrow">YOUR KITCHEN, YOUR PICKS</p>
         <h1 id="page-title">Good meals.<br>A little less deciding.</h1>
         <p>MyMenu helps you keep the dishes you already know how to cook in one place, then choose what fits your week.</p>
-        <a class="button" href="#sample-menu">Explore the sample menu <span aria-hidden="true">↓</span></a>
+        <div class="form-actions"><a class="button" href="/register.html">Create your menu</a><a href="#sample-menu">Explore the sample</a></div>
       </div>
       <div class="intro-art" aria-hidden="true">🍽️</div>
     </section>
 
+    <!-- ---------- SAMPLE MENU SECTION ---------- -->
     <section id="sample-menu" aria-labelledby="menu-title">
+
+      <!-- Menu heading and description -->
       <p class="eyebrow">A TASTE OF MYMENU</p>
       <h2 id="menu-title">A few familiar favourites</h2>
       <p class="muted">Explore these example dishes. Preparation times are illustrative estimates.</p>
+
+      <!-- Search and filter controls (hidden until JavaScript turns them on) -->
       <div id="menu-controls" class="toolbar" hidden>
         <div class="field">
           <label for="dish-search">Search by dish name</label>
@@ -49,11 +63,12 @@
           </select>
         </div>
       </div>
+      <!-- Messages: filter explanation, result counter, no-JavaScript notice -->
       <p id="filter-note" class="filter-note">Dishes without an estimate appear in “All dishes” and “Time not provided.”</p>
       <p id="result-count" class="muted" role="status" aria-live="polite" aria-atomic="true"></p>
       <noscript><p>The sample dishes are listed below. Enable JavaScript to search and filter them.</p></noscript>
 
-      <!-- Real HTML keeps the sample readable even when JavaScript is disabled. -->
+      <!-- Dish cards grid. Real HTML keeps the sample readable even when JavaScript is disabled. -->
       <div id="dish-grid" class="dish-grid">
         <article class="dish-card" data-prep-minutes="25">
           <div class="dish-art" aria-hidden="true">🍝</div>
@@ -80,9 +95,12 @@
           <div class="dish-body"><h3>Lemon chicken rice</h3><p>A simple dinner with a fresh lemon finish.</p><span class="time-badge">55 min total</span></div>
         </article>
       </div>
+      <!-- "No dishes match" message (shown by JavaScript only when needed) -->
       <div id="empty-state" class="empty-state" hidden><h3>No dishes match</h3><p>Try another name or preparation-time filter.</p></div>
     </section>
   </main>
-  <footer class="site-footer"><p>MyMenu </p><p>This public sample is read-only. Personal menus and accounts are coming later.</p></footer>
+
+  <!-- ===== FOOTER: bottom note ===== -->
+  <footer class="site-footer"><p>MyMenu </p><p>This is a read-only sample. <a href="/register.html">Create an account</a> for your own private dishes and weekly plan.</p></footer>
 </body>
 </html>
