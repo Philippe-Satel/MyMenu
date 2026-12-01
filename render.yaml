@@ -1,0 +1,25 @@
+# Review Render's paid web service and persistent-disk charges before applying.
+services:
+  - type: web
+    name: mymenu
+    runtime: node
+    plan: starter
+    numInstances: 1
+    buildCommand: npm ci --cache .npm-cache
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /var/data/mymenu
+      - key: SESSION_SECRET
+        generateValue: true
+    disk:
+      name: mymenu-data
+      mountPath: /var/data
+      sizeGB: 1

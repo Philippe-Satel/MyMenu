@@ -1,7 +1,13 @@
-# Open items
+# Remaining work - December 1, 2026
 
-- Review the first runnable step with Philippe and confirm understanding before further implementation.
-- Confirm branding/language explicitly, updated Moodle details, and the assigned demo slot.
-- Connect a GitHub repository when that workflow is reviewed; no remote publishing in this step.
-- Complete the remaining November 12 front-end and authentication requirements progressively; today's sample is only the first step.
-- In-app screenshot exports clip the right edge. Responsive DOM checks pass, but saved images are limited review aids; verify the full page directly in the browser.
+The intended local application features are implemented and verified. Submission is December 3; Philippe's assigned demo is December 8.
+
+- Philippe should review the app and five-page report draft.
+- Philippe explicitly deferred hosting until a later session together. Deployment configuration is prepared. That later session needs an authorized account, review of charges, and hosted persistence checks.
+- Test a real phone and second browser.
+- Run the proposed volunteer pilot and record only actual findings.
+- Finish/review 2-3 presentation slides and rehearse the oral defense/live code change.
+- Confirm grader access, push the reviewed submission and final tag, and submit through Moodle.
+- Operational limit: one Node process per DATA_DIR. Stop it before CLI seeding or manual data maintenance.
+- A crash between photo writing and record commit, or failed cleanup, can leave an unused private file. Keep private backups and do not expose DATA_DIR.
+- In-app screenshot exports may crop the right edge. Use the live interface and recorded DOM measurements when reviewing responsiveness.

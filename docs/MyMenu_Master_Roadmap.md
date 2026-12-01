@@ -1,6 +1,6 @@
 # MyMenu — master project checklist
 
-Prepared November 9, 2026. This is our working checklist and compact project reference. Check a task only after its result has been verified. Update this same document as work progresses.
+Prepared November 9, 2026. Updated December 1, 2026. This is our working checklist and compact project reference. Check a task only after its result has been verified. Update this same document as work progresses.
 
 ## Project reference
 
@@ -45,7 +45,7 @@ The document spelling is MyMenu. Confirm branding before finalizing the interfac
 | December 1–3 | Live demo, 2–3 slides, individual oral defense, about 8–10 minutes overall | Course |
 | December 3 | Final GitHub tag named `final` and PDF report | Course |
 
-Today is November 9. Prioritize the November 12 milestone, then complete the remaining scope. Confirm the assigned demo slot because it may occur before the final submission date. Online deployment is a product commitment in the pitch. The course separately requires clear local setup/run instructions.
+Philippe confirmed on December 1 that submission remains December 3 and his assigned demo is December 8. The November 12 checkpoint and November 26 internal target are historical dates; their earlier completion/submission is not asserted. Online deployment is a product commitment in the pitch. The course separately requires clear local setup/run instructions.
 
 ## How we will work and learn
 
@@ -81,7 +81,7 @@ Learn how to read a specification, distinguish course obligations from product d
 - [ ] Verify Node.js/npm, Git, editor, terminal, and browser developer tools on the development computer.
 - [x] Create or reuse the local project folder and Git repository.
 - [ ] Create or connect the GitHub repository and confirm that commits are attributed correctly.
-- [ ] Set up a small readable folder structure for public assets, server code, private data, private uploads, and documentation.
+- [x] Set up a small readable folder structure for public assets, server code, private data, private uploads, and documentation.
 - [x] Initialize dependencies and reproducible installation using a lockfile.
 - [x] Add a sensible `.gitignore` covering dependencies, secrets, runtime data, private uploads, and generated output as applicable.
 - [x] Add a README with the initial setup/run commands and a secret-free environment example.
@@ -95,25 +95,25 @@ Learn local versus remote repositories, commits, pushes, dependency installation
 - [ ] Sketch the public page/sample menu, registration, login, private menu, dish form/detail, and weekly planner.
 - [ ] Decide the phone navigation, empty states, loading states, errors, and success feedback.
 - [ ] Choose a restrained visual style, readable typography, spacing, and dish-photo fallback.
-- [ ] Define the account, dish, planned-meal, photo, and session data structures.
-- [ ] Define stable IDs, ownership fields, optional values, validation limits, and reference relationships.
-- [ ] Map each user action to a page, server request, authorization rule, data change, and visible response.
-- [ ] Decide how a save operation and dish deletion keep JSON records and image files consistent.
-- [ ] Define local date/time handling, next-meal selection, and start-time calculations, including previous-day results.
+- [x] Define the account, dish, planned-meal, photo, and session data structures.
+- [x] Define stable IDs, ownership fields, optional values, validation limits, and reference relationships.
+- [x] Map each user action to a page, server request, authorization rule, data change, and visible response.
+- [x] Decide how a save operation and dish deletion keep JSON records and image files consistent.
+- [x] Define local date/time handling, next-meal selection, and start-time calculations, including previous-day results.
 
 Learn how wireframes become screens and how a browser action travels through the server to stored data. Keep a simple architecture diagram for the report.
 
 ## 4. Build the November 12 milestone
 
-- [ ] Build responsive page structures and navigation using semantic HTML and CSS.
+- [x] Build responsive page structures and navigation using semantic HTML and CSS.
 - [x] Implement the public landing page and sample menu.
-- [ ] Build the private menu layout with photo and text-only dish cards.
-- [ ] Build accessible registration/login forms and the dish form, with labels connected to inputs.
-- [ ] Build the weekly planner interface and next-meal preview.
-- [ ] Add live menu search and preparation-time filtering using JavaScript and the DOM.
-- [ ] Implement registration, password hashing, login, logout, and a protected dashboard as the authentication skeleton.
-- [ ] Connect milestone screens to the functioning server as far as practical, and identify any temporary sample data accurately.
-- [ ] Check phone-width usability, navigation, form feedback, and normal account flow.
+- [x] Build the private menu layout with photo and text-only dish cards.
+- [x] Build accessible registration/login forms and the dish form, with labels connected to inputs.
+- [x] Build the weekly planner interface and next-meal preview.
+- [x] Add live menu search and preparation-time filtering using JavaScript and the DOM.
+- [x] Implement registration, password hashing, login, logout, and a protected dashboard as the authentication skeleton.
+- [x] Connect milestone screens to the functioning server as far as practical, and identify any temporary sample data accurately.
+- [x] Check phone-width usability, navigation, form feedback, and normal account flow.
 - [ ] Prepare and rehearse the short progress demo, explaining what works and what is still in progress.
 - [ ] Follow the milestone submission instructions, record any required evidence, and commit the demonstrated state.
 
@@ -123,68 +123,68 @@ Learn browser inspection, CSS debugging, DOM events, HTTP requests, and demonstr
 
 ## 5. Complete reliable storage and account behavior
 
-- [ ] Complete server validation for account input and duplicate registration handling.
-- [ ] Configure session creation, logout, expiry, and production session storage/settings.
-- [ ] Ensure protected requests derive identity from the authenticated session.
-- [ ] Implement JSON initialization, loading, validation, and controlled error handling.
-- [ ] Make writes safe against partial saves and overlapping requests within the chosen single-instance file-storage design.
-- [ ] Define predictable behavior for missing or unreadable data, with useful server diagnostics.
-- [ ] Confirm saved data remains available after an application restart.
-- [ ] Verify unauthenticated requests cannot access the dashboard or private endpoints.
+- [x] Complete server validation for account input and duplicate registration handling.
+- [x] Configure session creation, logout, expiry, and production session storage/settings.
+- [x] Ensure protected requests derive identity from the authenticated session.
+- [x] Implement JSON initialization, loading, validation, and controlled error handling.
+- [x] Make writes safe against partial saves and overlapping requests within the chosen single-instance file-storage design.
+- [x] Define predictable behavior for missing or unreadable data, with useful server diagnostics.
+- [x] Confirm saved data remains available after an application restart.
+- [x] Verify unauthenticated requests cannot access the dashboard or private endpoints.
 
 Learn password hashing, sessions/cookies, authentication versus authorization, file persistence, and why simultaneous writes need coordination.
 
 ## 6. Complete personal dish management
 
-- [ ] Connect dish creation to the server and JSON storage.
-- [ ] Allow saving a name-only dish and all documented optional fields.
-- [ ] Implement each user's dish list and dish-detail view.
-- [ ] Implement editing, preserving optional values correctly.
-- [ ] Implement deletion with a clear warning and consistent cleanup of planned-meal references.
-- [ ] Connect search and time filters to real saved dishes, including the missing-estimate view.
-- [ ] Handle empty collections, no search results, invalid values, unavailable records, and failed saves.
-- [ ] Verify ownership on every dish read and mutation, including direct requests with modified IDs.
+- [x] Connect dish creation to the server and JSON storage.
+- [x] Allow saving a name-only dish and all documented optional fields.
+- [x] Implement each user's dish list and dish-detail view.
+- [x] Implement editing, preserving optional values correctly.
+- [x] Implement deletion with a clear warning and consistent cleanup of planned-meal references.
+- [x] Connect search and time filters to real saved dishes, including the missing-estimate view.
+- [x] Handle empty collections, no search results, invalid values, unavailable records, and failed saves.
+- [x] Verify ownership on every dish read and mutation, including direct requests with modified IDs.
 
 Learn CRUD, request methods, validation, and keeping the displayed interface consistent with the server's saved state.
 
 ## 7. Complete the weekly planner
 
-- [ ] Load a selected week's planned meals and support moving between weeks.
-- [ ] Assign a user's saved dish to a valid date and meal slot, with an optional eating time.
-- [ ] Edit, reschedule, and remove planned meals.
-- [ ] Apply the agreed rule for multiple assignments in the same slot.
-- [ ] Show the next planned meal and a useful prompt when nothing is planned.
-- [ ] Display a suggested preparation start time only when both required values exist.
-- [ ] Handle unknown eating times, past meals, midnight crossings, week/month/year boundaries, and local date display.
-- [ ] Ensure planner views reflect dish edits and deletion consistently.
-- [ ] Reject references to missing dishes and dishes belonging to another user.
-- [ ] Verify planner changes survive refreshes and server restarts.
+- [x] Load a selected week's planned meals and support moving between weeks.
+- [x] Assign a user's saved dish to a valid date and meal slot, with an optional eating time.
+- [x] Edit, reschedule, and remove planned meals.
+- [x] Apply the agreed rule for multiple assignments in the same slot.
+- [x] Show the next planned meal and a useful prompt when nothing is planned.
+- [x] Display a suggested preparation start time only when both required values exist.
+- [x] Handle unknown eating times, past meals, midnight crossings, week/month/year boundaries, and local date display.
+- [x] Ensure planner views reflect dish edits and deletion consistently.
+- [x] Reject references to missing dishes and dishes belonging to another user.
+- [x] Verify planner changes survive refreshes and server restarts.
 
 Learn relationships between records, dates versus durations, and how to translate ambiguous product behavior into explicit rules.
 
 ## 8. Complete private photo handling
 
-- [ ] Add optional photo upload, replacement, removal, and display.
-- [ ] Validate accepted image formats, content, and file size on the server.
-- [ ] Store photos outside public assets with server-controlled filenames and paths.
-- [ ] Serve each private photo through an authenticated ownership check.
-- [ ] Clean up replaced/deleted files and failed uploads without losing the existing valid dish state.
-- [ ] Verify upload failures produce useful feedback and text-only dishes remain usable.
-- [ ] Test direct image requests from another account and attempts to access unexpected paths/files.
+- [x] Add optional photo upload, replacement, removal, and display.
+- [x] Validate accepted image formats, content, and file size on the server.
+- [x] Store photos outside public assets with server-controlled filenames and paths.
+- [x] Serve each private photo through an authenticated ownership check.
+- [x] Clean up replaced/deleted files and failed uploads without losing the existing valid dish state.
+- [x] Verify upload failures produce useful feedback and text-only dishes remain usable.
+- [x] Test direct image requests from another account and attempts to access unexpected paths/files.
 
 Learn multipart uploads, file paths, private asset delivery, and the difference between a browser URL and a server storage path.
 
 ## 9. Review security and test the integrated app
 
-- [ ] Review every form and mutation endpoint for server-side validation, including requests that bypass browser checks.
-- [ ] Render user content safely and test a harmless XSS payload in dish fields.
-- [ ] Review session/cookie settings, request protections for session-authenticated changes, and repeated login attempts.
-- [ ] Test isolation using two accounts across dishes, plans, and photos, including altered URLs and request bodies.
-- [ ] Confirm secrets stay outside code and Git history, production debug mode is off, and error responses avoid sensitive details.
-- [ ] Test malformed/missing inputs, failed uploads, unavailable records, repeated actions, and overlapping saves.
+- [x] Review every form and mutation endpoint for server-side validation, including requests that bypass browser checks.
+- [x] Render user content safely and test a harmless XSS payload in dish fields.
+- [x] Review session/cookie settings, request protections for session-authenticated changes, and repeated login attempts.
+- [x] Test isolation using two accounts across dishes, plans, and photos, including altered URLs and request bodies.
+- [x] Confirm secrets stay outside code and Git history, production debug mode is off, and error responses avoid sensitive details.
+- [x] Test malformed/missing inputs, failed uploads, unavailable records, repeated actions, and overlapping saves.
 - [ ] Check keyboard use, form labels, focus feedback, phone layouts, and core workflows in the chosen browsers.
-- [ ] Run the complete journey from registration through dishes, photos, planning, logout, and login again.
-- [ ] Preserve concise test results and reproduce/fix any discovered bugs.
+- [x] Run the complete journey from registration through dishes, photos, planning, logout, and login again.
+- [x] Preserve concise test results and reproduce/fix any discovered bugs.
 - [ ] Reach the proposal's November 26 integration target or record remaining work explicitly.
 
 Learn a repeatable test procedure, the Network panel, reproducible bug reports, and security review grounded in actual requests. Use focused automated checks where they catch important regressions.
@@ -207,14 +207,14 @@ Learn hosting, deployment versus running locally, configuration, persistent disk
 
 ## 11. Complete the report and submission package
 
-- [ ] Update the README with project name, solo author, stack, feature list, prerequisites, installation, environment setup, and run instructions.
+- [x] Update the README with project name, solo author, stack, feature list, prerequisites, installation, environment setup, and run instructions.
 - [ ] Verify the application runs from a fresh clone using those instructions.
-- [ ] Write the final PDF report at approximately 4–6 pages.
-- [ ] Include product overview, intended users, and implemented features.
-- [ ] Include the final architecture diagram and actual JSON/file data model.
-- [ ] Include a security self-review covering untrusted input, validation, XSS, and per-user authorization, with one demonstrated defended attack.
-- [ ] Select 3–5 authentic AI collaboration examples with the prompt, generated result, and changes made with reasons. Capture real mistakes or incomplete/insecure output and their actual fixes.
-- [ ] Include limitations, future work, and application run instructions. The contribution statement applies only if this becomes a pair project.
+- [x] Produce a five-page PDF report draft covering the required sections; Philippe must review it before final submission.
+- [x] Include product overview, intended users, and implemented features.
+- [x] Include the final architecture diagram and actual JSON/file data model.
+- [x] Include a security self-review covering untrusted input, validation, XSS, and per-user authorization, with one demonstrated defended attack.
+- [x] Select 3–5 authentic AI collaboration examples with the prompt, generated result, and changes made with reasons. Capture real mistakes or incomplete/insecure output and their actual fixes.
+- [x] Include limitations, future work, and application run instructions. The contribution statement applies only if this becomes a pair project.
 - [ ] Check the report against the functioning app and inspect the exported PDF.
 - [ ] Make the repository available to the instructor and TA through collaborators or public access, as required.
 - [ ] Submit the repository URL and required report through Moodle according to the current instructions.
@@ -260,4 +260,4 @@ Learn releases and tags, presenting a product, diagnosing live problems, and tak
 
 ## Current next action
 
-Local recovery on November 9: the Express server and public sample menu are implemented and verified. Instructor approval is confirmed by Philippe; topic-registration/submission evidence and Moodle itself have not been checked. Review this first runnable step with Philippe using docs/FIRST_STEP.md before adding another feature. The November 12 milestone still needs the remaining front end and authentication skeleton. See docs/CURRENT_STATUS.md for checks and limitations. The external original roadmap is unchanged.
+December 1: the local app features are implemented with 13 passing automated tests and real-browser workflow checks. Philippe confirmed submission December 3 and his demo December 8. Review the app and five-page report draft, complete second-browser/real-phone checks, arrange authorized persistent hosting and the pilot, and finish slides, grader access, final Git tag, and Moodle submission. See CURRENT_STATUS.md, ACCEPTANCE.md, DEPLOYMENT.md, and DEMO.md for evidence and remaining limits. Detailed study and live-change practice are still needed before the defense.

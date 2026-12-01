@@ -1,41 +1,39 @@
-# Verified status - November 9, 2026
+# Project status - December 1, 2026
 
-This is the current handoff record. The root `PROJECT_STATUS.md` is preserved unchanged as a historical partial recovery note.
+Philippe confirmed submission is December 3 and his demo is December 8. He authorized autonomous implementation of the complete app, with basic-course code and detailed study afterwards. The historical root PROJECT_STATUS.md and recovery snapshots are preserved.
 
-## Recovery facts
+## Implemented
 
-- Working directory: `/Users/macbookairdephilippe/Desktop/CODING/SOEN287/MyMenu`. The user's lowercase `soen287/MyMenu` path identifies the same directory (`os.path.samefile` verified). Exclusive temporary-file creation and removal succeeded there.
-- Read all pages of the three PDFs and the external master roadmap. The supplied course schedule says November 12 requires a working front end plus authentication skeleton. This first step alone does not complete that milestone.
-- Philippe confirmed in this chat: instructor approval obtained; no known Moodle changes. Moodle itself and the assigned demo slot were not checked.
-- The source setup at `/Users/macbookairdephilippe/Documents/Codex/2026-11-09/new-chat/mymenu` exists. It had `server.js`, `package.json`, `.gitignore`, `.env.example`, empty `public`/`docs` directories, and an initialized Git repository with no commits. Express was not declared or installed, and the referenced public files were absent.
-- Copied those four setup files into this folder without replacing any pre-existing project files; retained exact original copies under `docs/recovery/initial-server`. Copied the existing empty Git metadata. Only the new working copies were then changed. Existing PDFs and the root status note are unchanged. The source setup remains untouched.
-- Inspected all three earlier prototype files at `/Users/macbookairdephilippe/Desktop/CODING/soen287/mymenu_prototype`. Its browser localStorage code provides dish CRUD, photos, filtering, weekly planning, and next-meal calculations. It has no server authentication. It was inspected as source, not run as an integrated application in this chat.
-- Reused its warm palette, card treatment, and five sample dish ideas. Replaced the overnight-oats example with a 90-minute baked-potato example to demonstrate the over-60 filter and avoid presenting overnight chilling as 10 minutes total. Reimplemented only public search/filtering. Original prototype files and browser data remain untouched.
-- Copied the external roadmap to `docs/MyMenu_Master_Roadmap.md`; the local copy is now the working checklist. The external original remains unchanged.
+- Existing responsive public landing/sample menu, with registration/login navigation.
+- Email/password registration, bcrypt password hashes, login/logout, renewed sessions, file-backed expiry, protected dashboard, attempt limits, and secure production cookies.
+- Private name-only dish CRUD and optional description, preparation estimate, ingredients, cooking instructions, and image.
+- Live combined search/time filtering, explicit missing estimates, counts, empty states, and readable safe DOM output.
+- Validated JPEG/PNG/WebP uploads with limits, decode/re-encode, private generated filenames, authenticated image delivery, replacement/removal, and cleanup.
+- Monday-based weekly planner, date/slot/dish/time assignment, moving and replacing occupied slots with confirmation, assignment removal, next meal, and conditional cooking-start suggestions including previous dates.
+- Private JSON persistence with validation, sequential temporary-file/rename updates, consistent dish/plan deletion, per-user authorization, CSRF/origin protection, and controlled API errors.
+- Render single-instance/persistent-disk manifest, deployment/backup instructions, demo seeding command, and demo/submission checklist.
+- Five-page PDF report draft at output/pdf/MyMenu_Project_Report_Draft.pdf, with architecture, actual data/API model, security review, four authentic AI examples, limitations, and run instructions. All five rendered pages were inspected. Philippe's content review remains pending.
 
-## What now works
+## Verification
 
-- Node.js v24.16.0, npm 11.13.0, and Git 2.50.1 are available.
-- Express 5.3.0 installed successfully with a lockfile. npm reported zero vulnerabilities at installation time. The project has one direct dependency, Express.
-- `npm start` starts the local server on `http://127.0.0.1:3000`.
-- Responsive public HTML sample, CSS, name search, five time-filter choices, result count, empty state, and friendly 404 response.
-- HTML cards stay readable without JavaScript; filter controls are revealed only when the script initializes. This fallback was checked by source/response inspection, not a separate disabled-JavaScript browser run.
-- All files created for this recovery, including npm cache, documentation, and previews, are inside the project. The original files outside it were not modified.
+- All JavaScript syntax checks pass.
+- 13 automated tests pass, including API/security/upload/planner/restart/date tests and production Secure-cookie checks. See ACCEPTANCE.md for coverage.
+- npm ci succeeded from the project-local offline cache using the lockfile, with zero reported vulnerabilities at installation time.
+- Browser-tested public navigation, registration, empty menu, name-only creation, editing, planning, rescheduling, refresh, login/logout, unknown-time filtering, safe literal rendering of an HTML payload, and real file-picker upload/display.
+- Measured document widths match viewport widths at 375px and 1028px; temporary overrides were reset. No captured browser warnings/errors. Screenshot exports in this in-app browser can clip the right edge, so they are limited review aids.
+- Browser tests initially used port 3001. Verified the older port-3000 Node server belonged to this project, stopped it, prepared synthetic demo data with the app stopped, and restarted the completed app on the normal port 3000. Local demo credentials are in DEMO.md. A separate review account was created during UI checks; personal data is not committed.
 
-## Verification performed
+## Repository and scope
 
-- `npm run check` passed; `npm ls --depth=0` reports Express.
-- Started through `npm start`, then loaded the real HTTP URL in the in-app browser. Sandbox networking required the permitted escalation mechanism for npm installation, binding the server port, and local HTTP checks. The folder write test itself succeeded normally.
-- Browser: all six dishes initially visible; `  PASTA  ` returns one; adding unknown-time filter gives zero and a helpful message; clearing search gives Veggie quesadillas. Under-30 gives two, 30-60 gives two, over-60 gives one, All restores six.
-- Browser: keyboard Tab moves from search to its time filter; connected labels and a keyboard focus style are present. Full accessibility audit is not claimed.
-- Responsive DOM checks: actual 375px viewport uses one column with document width 375px (no horizontal overflow); actual 1028px viewport uses three columns with document width 1028px. Also checked a narrower 268px viewport. Temporary viewport overrides were reset.
-- Browser: unknown URL displays the 404 page; returning home restores the full menu. No captured browser warnings/errors.
-- HTTP checks: `/`, CSS, and JavaScript return 200 and correct content types. Unknown paths return 404. Requests for `/server.js`, `/.env.example`, `/PROJECT_STATUS.md`, and recovery documentation also return 404. Unexpected POST returns 404 and the server continues responding.
-- Invalid `PORT=invalid` fails startup with an explicit configuration error. Starting a second server on port 3000 reports EADDRINUSE, exits with code 1, and does not print a success URL. Restarted the final version through `npm start`.
-- Preview images in `docs/checks` are local review aids; the in-app screenshot exporter clipped their right edge despite the successful DOM width checks. They are not evidence of a full visual audit and are excluded from Git.
+The origin is https://github.com/Philippe-Satel/MyMenu.git. Existing HTML annotations and user edits were preserved while adding navigation. One server process owns each DATA_DIR. Stop it before using seed:demo or manual data maintenance. The new implementation uses no personal localStorage or SQL database.
 
-## Review boundary and next action
+## Remaining external or human work
 
-Leave the server available for the user's review. Read `docs/FIRST_STEP.md` and inspect the four main code files together. Understanding is not yet confirmed. No new feature should be implemented until Philippe reviews this first step.
+- Review the completed interface and PDF report content.
+- Verify a second browser and real phone.
+- Philippe explicitly deferred hosting until a later session together. No public URL has been deployed or public persistence verified. The prepared Render configuration is for later review.
+- Complete the proposed volunteer pilot and record actual observations. No tester participation or return-use results are claimed.
+- Prepare/review 2-3 presentation slides, rehearse the December 8 defense, and practise a small live change.
+- Verify grader access, the final pushed commit/tag, and submit the repository URL plus reviewed PDF in Moodle by December 3.
 
-Not implemented: registration/login/logout, protected dashboard, private CRUD, server-submitted form validation, JSON persistence, planner, private uploads, or hosting. The November 12 milestone remains incomplete. English and MyMenu spelling are retained provisionally. GitHub connection and demo-slot confirmation remain open.
+Use README.md for setup, ACCEPTANCE.md for checks, DEPLOYMENT.md for hosting and backups, and DEMO.md for the local demo and final delivery steps.

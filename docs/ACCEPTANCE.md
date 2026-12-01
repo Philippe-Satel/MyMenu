@@ -1,0 +1,52 @@
+# Acceptance evidence - December 1, 2026
+
+## Automated checks
+
+Run `npm run check` for JavaScript syntax and `npm test` for the meaningful application regressions. Tests create isolated temporary data under tests/.runtime-*, use temporary localhost ports, and remove their own data. They do not edit your real accounts or menu. The integrated suite currently has 13 passing tests, counting its subtests. Reinstallation with `npm ci --offline --cache .npm-cache --no-fund` also succeeded from the lockfile. That verifies cached installation, while a separate fresh-clone/network installation remains a final submission check.
+
+Covered by tests:
+
+- Public page available, private dashboard redirects, private API requires login, server/data/config files are unavailable through public URLs.
+- Registration input, duplicate/case-normalized email, password hashes, session renewal, HttpOnly/SameSite cookies, invalid login, logout invalidation.
+- Name-only dish creation, optional fields, invalid preparation times and field types/lengths, updates and deletion.
+- Two-account isolation for menu, dish reads/edits/deletion, private photos, and planned-meal edits/deletion. A forged ownerId cannot select another owner.
+- Real PNG upload, re-encoding to WebP, unsafe original filenames, invalid image bytes, oversized files, replacement/removal cleanup, rejected changes preserving existing images.
+- Concurrent dish saves retain all records.
+- Invalid calendar dates/times/slots, references to missing/foreign dishes, one meal per slot, replacing and moving plans, dependent reference cleanup.
+- CSRF token and origin checks, malformed JSON, application availability after rejected input.
+- Saved accounts, sessions, dishes, and plans survive creation of a new app instance using the same data directory.
+- Invalid stored JSON is preserved and causes a diagnostic startup failure.
+- Production startup requires a configured secret; an HTTPS-proxy request receives Secure/HttpOnly cookies and HSTS.
+- Local calendar/year/week boundaries, missing estimates/times, previous-day cooking start, past/future and untimed next-meal selection, filter thresholds at 30 and 60.
+
+## Browser evidence
+
+Verified in the in-app browser against the real local server:
+
+- Public navigation to registration; create an account and arrive at an empty dashboard.
+- Save a dish with only a name; edit description and preparation time.
+- Select a dish from the menu, assign an eating time, and see 19:00 minus 25 minutes displayed as 18:35.
+- Move the meal to another date/slot and refresh; the rescheduled assignment remains in the next-meal preview.
+- Create an unknown-time dish and select the missing-estimate filter.
+- Enter `<img src=x onerror=alert(1)>` as a dish name. The title displayed literally and no image element was created by that text. Rename it afterwards.
+- Upload a valid PNG through the file picker, see its preview, save, and display the private converted image.
+- Logout, login again, and recover the same saved menu and plan.
+- At measured 375px width the menu/planner document width is 375px. At 1028px width the menu uses three columns without document overflow. Also checked 268px. Temporary viewport overrides were reset.
+- No captured browser warnings or errors during these workflows.
+- Refreshed the final port-3000 app and verified that an uploaded image stays inside its art region, with the card text below it.
+- Corrected a CSS specificity/order conflict that displayed a hidden photo-removal checkbox. After reload, it is absent when the dish has no photo.
+
+Browser screenshot exports can crop the right edge in the in-app browser. Saved images in ignored docs/checks are review aids with that limit. Layout measurements and observed controls are recorded separately. A second browser, real phone, and deployed HTTPS service still need their final checks.
+
+## Manual final acceptance
+
+1. Open the public menu while logged out. Search/filter examples, then register.
+2. Save one name-only dish and another with all fields and a photo. Refresh and confirm both remain.
+3. Search with mixed case and spaces; combine search/time filters, including zero results.
+4. Plan dishes for several dates/slots. Change date/time/slot and replace an occupied slot after confirmation. Remove one assignment.
+5. Try a meal just after midnight with a longer preparation time; verify the previous date is shown for the cooking start.
+6. Delete a dish with plans; confirm the warning, remaining menu, plan cleanup, and removed photo.
+7. Sign in with another account and verify an empty private collection and rejected copied private URLs.
+8. Restart one server, log in, and confirm persisted data.
+9. Repeat core flows at phone width with keyboard navigation. Test in a second browser.
+10. Repeat on the hosted URL and after a hosting restart once deployment is available.
