@@ -208,7 +208,7 @@ Learn hosting, deployment versus running locally, configuration, persistent disk
 ## 11. Complete the report and submission package
 
 - [x] Update the README with project name, solo author, stack, feature list, prerequisites, installation, environment setup, and run instructions.
-- [ ] Verify the application runs from a fresh clone using those instructions.
+- [x] Verify the application runs from a fresh clone using those instructions.
 - [x] Produce a five-page PDF report draft covering the required sections; Philippe must review it before final submission.
 - [x] Include product overview, intended users, and implemented features.
 - [x] Include the final architecture diagram and actual JSON/file data model.

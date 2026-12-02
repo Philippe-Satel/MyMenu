@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-Run `npm run check` for JavaScript syntax and `npm test` for the meaningful application regressions. Tests create isolated temporary data under tests/.runtime-*, use temporary localhost ports, and remove their own data. They do not edit your real accounts or menu. The integrated suite currently has 13 passing tests, counting its subtests. Reinstallation with `npm ci --offline --cache .npm-cache --no-fund` also succeeded from the lockfile. That verifies cached installation, while a separate fresh-clone/network installation remains a final submission check.
+Run `npm run check` for JavaScript syntax and `npm test` for the meaningful application regressions. Tests create isolated temporary data under tests/.runtime-*, use temporary localhost ports, and remove their own data. They do not edit your real accounts or menu. The integrated suite currently has 13 passing tests, counting its subtests. Reinstallation from the project-local offline cache succeeded on December 1. On December 2, a fresh clone of the pushed GitHub repository also passed `npm ci --cache .npm-cache --no-fund`, syntax checks, all 13 tests, and the normal npm start entry point. Its public page and health endpoint returned HTTP 200 on an isolated port. The verification server and clone were then removed.
 
 Covered by tests:
 

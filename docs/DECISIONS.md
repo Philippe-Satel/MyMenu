@@ -1,5 +1,9 @@
 # Decisions
 
+## December 2, 2026 - approved GitHub backup
+
+Philippe explicitly said "yes go on push" in response to approval requested for sending the completed source, tests, documentation, and report draft to https://github.com/Philippe-Satel/MyMenu on main. The push succeeded. A fresh-clone install/test/start verification also passed. Website hosting remains deferred under his separate instruction. Keep the final tag aligned with the version actually submitted after the current app review.
+
 ## December 1, 2026 - final product rules and implementation
 
 After reviewing the local app status, Philippe explicitly deferred online hosting: "we will do this later together." Keep deployment preparation available and continue local verification. No hosting purchase or public deployment is authorized at this stage.

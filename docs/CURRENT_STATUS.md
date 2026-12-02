@@ -1,4 +1,4 @@
-# Project status - December 1, 2026
+# Project status - December 2, 2026
 
 Philippe confirmed submission is December 3 and his demo is December 8. He authorized autonomous implementation of the complete app, with basic-course code and detailed study afterwards. The historical root PROJECT_STATUS.md and recovery snapshots are preserved.
 
@@ -18,7 +18,7 @@ Philippe confirmed submission is December 3 and his demo is December 8. He autho
 
 - All JavaScript syntax checks pass.
 - 13 automated tests pass, including API/security/upload/planner/restart/date tests and production Secure-cookie checks. See ACCEPTANCE.md for coverage.
-- npm ci succeeded from the project-local offline cache using the lockfile, with zero reported vulnerabilities at installation time.
+- December 2: cloned the pushed repository into an isolated ignored folder, installed dependencies with npm ci, passed syntax checks and all 13 tests, and started the clone through npm start on port 3002. Public page and health endpoint returned HTTP 200. Stopped and removed the verification clone afterwards. Installation reported zero vulnerabilities at that time.
 - Browser-tested public navigation, registration, empty menu, name-only creation, editing, planning, rescheduling, refresh, login/logout, unknown-time filtering, safe literal rendering of an HTML payload, and real file-picker upload/display.
 - Measured document widths match viewport widths at 375px and 1028px; temporary overrides were reset. No captured browser warnings/errors. Screenshot exports in this in-app browser can clip the right edge, so they are limited review aids.
 - Browser tests initially used port 3001. Verified the older port-3000 Node server belonged to this project, stopped it, prepared synthetic demo data with the app stopped, and restarted the completed app on the normal port 3000. Local demo credentials are in DEMO.md. A separate review account was created during UI checks; personal data is not committed.
@@ -27,7 +27,7 @@ Philippe confirmed submission is December 3 and his demo is December 8. He autho
 
 The origin is https://github.com/Philippe-Satel/MyMenu.git. Existing HTML annotations and user edits were preserved while adding navigation. One server process owns each DATA_DIR. Stop it before using seed:demo or manual data maintenance. The new implementation uses no personal localStorage or SQL database.
 
-The application and verification materials are saved in local Git commits. Fetching the existing remote succeeded and showed no incoming commits. Automatic approval review rejected a push of the completed source/history because explicit user authorization for that payload/destination and verified repository ownership were not established. Nothing was pushed. Ask Philippe for explicit approval before attempting that GitHub export again. Private runtime data, photos, sessions, local configuration, caches, and generated QA images are excluded from Git.
+Philippe explicitly approved pushing the completed project to the configured GitHub repository on December 2. The four implementation/handoff commits were pushed successfully, and remote main matched local commit 82a4c6797e3b8e3dc76e76222564da8a395206e0 at verification. The earlier automatic-review authorization blocker is resolved by that explicit user approval. Private runtime data, photos, sessions, local configuration, caches, and generated QA images are excluded from Git. The final release tag remains pending while Philippe reviews the app.
 
 ## Remaining external or human work
 
