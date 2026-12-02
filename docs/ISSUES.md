@@ -1,10 +1,10 @@
 # Remaining work - December 2, 2026
 
-The intended local application features are implemented and verified. Submission is December 3; Philippe's assigned demo is December 8.
+The intended local application features are implemented and verified. Submission is December 3; Philippe's assigned demo is December 8. The December 2 independent review fixed three display/state bugs and passed all 15 tests; see REVIEW_2026-12-02.md. Await Philippe's own testing before advancing.
 
 - Philippe should review the app and five-page report draft.
 - Philippe explicitly deferred hosting until a later session together. Deployment configuration is prepared. That later session needs an authorized account, review of charges, and hosted persistence checks.
-- Test a real phone and second browser.
+- Test a real phone. Chrome core checks passed; its automated file chooser needs optional extension permission, so that Chrome-only upload path is unverified. In-app browser and server uploads passed.
 - Run the proposed volunteer pilot and record only actual findings.
 - Finish/review 2-3 presentation slides and rehearse the oral defense/live code change.
 - Code is pushed with Philippe's explicit approval. Confirm grader access, push any review fixes, create/push the final tag for the submitted version, and submit through Moodle.

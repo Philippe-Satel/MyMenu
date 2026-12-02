@@ -39,6 +39,8 @@ nav a { white-space: nowrap; }
 .page-message:empty { display: none; }
 .page-message.is-error { color: #923b25; }
 .next-meal { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 28px 32px; border-radius: 20px; background: var(--green); color: white; }
+.next-meal > div { min-width: 0; max-width: 100%; }
+.next-dish, .slot-card strong, #confirm-copy { overflow-wrap: anywhere; }
 .next-meal .eyebrow { color: #f7c3a8; }
 .next-meal h2 { font-size: 1.25rem; margin-bottom: 8px; }
 .next-meal p { margin-bottom: 4px; }
@@ -95,6 +97,7 @@ input[type="file"] { font-size: 0.875rem; }
 .day-button.is-selected .day-dot { background: #ffd2ad; }
 .planner-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; padding-top: 24px; align-items: start; }
 .plan-form-panel { padding: 22px; background: #f7f8f1; }
+.planner-layout > * { min-width: 0; }
 .plan-form-panel .muted { font-size: 0.875rem; }
 .plan-slots { display: grid; gap: 12px; }
 .slot-card { display: block; width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 20px; color: var(--ink); text-align: left; background: var(--paper); }

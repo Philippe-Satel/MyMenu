@@ -1,14 +1,18 @@
 # MyMenu final steps and submission checklist
 
-Updated December 2, 2026. Follow these steps in order. Submission is December 3, and Philippe's assigned demo is December 8. Check the exact Moodle cutoff time and any additional course instructions. The app is implemented and pushed. The final report and release tag are still pending review.
+Updated December 2, 2026. Follow these steps in order. Submission is December 3 at 11:55 PM as shown in Moodle, and Philippe's assigned demo is December 8. The December 2 screenshot confirms the deadline and asks for the final report. Philippe chose a ZIP containing the source, reviewed PDF, setup instructions, and repository links; adjust only if Moodle rejects that format. The app is implemented and pushed. The final report and release tag are still pending review. Philippe will handle code study with his private tutor. Our shared checkpoints focus on app review, fixes, the report, and submission.
 
-## 1. Check the final Moodle submission page
+## 1. Use the agreed submission package
 
-Philippe opens the final assignment submission page and reads the cutoff time, URL field, file-upload field, and any extra instructions. Send the AI any requirement that differs from CourseProject2026.pdf. The confirmed dates remain December 3 for submission and December 8 for the demo.
+Deadline confirmed from Philippe's screenshot: Thursday, December 3, 2026, 11:55 PM. Assignment URL: https://moodle.concordia.ca/moodle/mod/assign/view.php?id=4721275. The visible description asks for the final project report and points to the attached course PDF. The supplied PDF requires a PDF report, a GitHub repository URL, and the final tag/release.
 
-Finished when the submission location, exact cutoff, and required upload fields are known.
+Philippe chose one clean ZIP with the source, reviewed PDF, README, and GitHub/final-tag links inside the report and README. Proceed with that packaging; another Moodle screenshot is not a prerequisite. Exclude dependencies, .git, local secrets, real accounts/photos/sessions, caches, and temporary files. Moodle limits were not independently inspected; adjust only if its actual upload form rejects the archive.
+
+Finished for planning purposes. The archive is prepared after app/report review and final-version verification.
 
 ## 2. Review the complete app
+
+AI review: completed December 2 after three fixes, 15 passing automated tests, in-app workflows, and additional Chrome checks. See REVIEW_2026-12-02.md for evidence and limits. Philippe explicitly asked the AI to wait for his own results before advancing. The unchecked list below is his independent review. Refresh the app to load the browser fixes.
 
 Philippe opens http://127.0.0.1:3000. For examples, use demo@mymenu.test with password Demo-menu-2026!. Create separate test accounts to check registration and an initially empty personal menu.
 
@@ -32,7 +36,7 @@ Finished when Philippe has completed the review and sent either a bug list or co
 
 ## 3. Fix review findings
 
-The AI reproduces each reported issue, implements the fix, checks the affected workflow, runs relevant automated checks, and pushes the fixes. Philippe retries the reported actions. Existing verification includes 13 passing automated tests and a successful fresh-clone install/test/start on December 2.
+The AI reproduces each reported issue, implements the fix, checks the affected workflow, runs relevant automated checks, and pushes the fixes. Philippe retries the reported actions. Current verification includes 15 passing automated tests and browser rechecks. The earlier December 2 fresh-clone install/test/start passed the then-current 13-test suite.
 
 Finished when the reported issues are resolved or any unavoidable limitation is recorded accurately in the final report.
 
@@ -64,7 +68,7 @@ Finished when the reviewed code/report are pushed, final points to that commit, 
 
 ## 7. Submit in Moodle by December 3
 
-Philippe pastes the repository URL into the requested field and uploads the reviewed final report PDF. Follow any additional Moodle-specific instructions. Complete the actual submission action if Moodle has a separate submit/confirm step.
+Philippe provides the repository URL and reviewed final report PDF through the available submission fields. Use the agreed ZIP package from Step 1, adapting only if Moodle rejects the archive; the PDF must remain clearly identifiable as the required report. Follow any additional Moodle-specific instructions. Complete the actual submission action if Moodle has a separate submit/confirm step.
 
 Reopen the submission afterwards. Check that the repository link is correct and the uploaded PDF is the reviewed final file. Save the submission confirmation for your records.
 
@@ -76,25 +80,17 @@ The AI prepares a concise 2-3-slide presentation. Philippe reviews and practises
 
 Keep a local presentation copy for the demo. The supplied handout requires the presentation but does not explicitly name a separate Moodle slide upload. Upload it only if the current course submission instructions request it.
 
-Finished when the slides match the submitted app and Philippe can explain each slide without reading a script.
+Finished when the slides match the submitted app and are ready for the December 8 presentation. Philippe handles his personal preparation with his tutor.
 
-## 9. Study the final implementation and practise a change
-
-The AI guides Philippe through the completed version, following browser actions into routes, validation, session/ownership checks, JSON changes, and the visible response. Cover accounts, dish CRUD, safe DOM rendering, private photos, planner references, and local time calculations.
-
-Philippe practises explaining selected functions and making a small live change in a practice copy/branch. Run the changed behaviour and explain the result. The course explicitly requires an individual code explanation and live modification.
-
-Finished when Philippe can explain the important code and make a small related change himself.
-
-## 10. Rehearse the full demo
+## 9. Rehearse the full demo
 
 Prepare representative local dishes with and without photos, known and unknown preparation estimates, and planned meals. Keep two accounts available for the isolation demonstration. Before each rehearsal, schedule a meal later that day or on a future date so the next-meal preview is meaningful. The initial demo seed does not automatically renew an existing account's old plans.
 
-Rehearse within the course's approximately 8-10 minutes. Show the main workflow, a gracefully handled edge case, and one working security measure, along with the slides and explanation. Suggested examples are a name-only dish/missing estimate and rejected cross-account record access.
+Practise explaining selected functions and making a small change in a practice copy or branch. Rehearse within the course's approximately 8-10 minutes. Show the main workflow, a gracefully handled edge case, and one working security measure, along with the slides and explanation. Suggested examples are a name-only dish/missing estimate and rejected cross-account record access.
 
 Finished when the entire sequence works reliably and fits the allotted time.
 
-## 11. Complete the December 8 demo and defense
+## 10. Complete the December 8 demo and defense
 
 Philippe brings the laptop, charger, working project, local test data, and slides. Start one server and confirm the app loads before presenting. Demonstrate the workflow, edge case, and security measure, then answer questions and perform the requested code change.
 
@@ -108,15 +104,15 @@ These activities can continue after the course submission. Preserve the graded f
 
 ## Exact final upload and submission checklist
 
-By December 3, the supplied handout requires:
+By December 3 at 11:55 PM, provide these required items in the agreed ZIP package, adapting if the Moodle form requires it:
 
 | Destination | Exact item | Required final state |
 | --- | --- | --- |
-| Moodle repository URL field | https://github.com/Philippe-Satel/MyMenu | Grader-accessible repository with source, README, .gitignore, meaningful commits, and a pushed tag/release named final identifying the submitted version. |
-| Moodle report upload field | output/pdf/MyMenu_Project_Report.pdf | Planned reviewed final report filename, 4-6 pages. It must be created from the current draft after review. |
+| Moodle link/text field, or repository information file in an accepted archive | https://github.com/Philippe-Satel/MyMenu | Grader-accessible repository with source, README, .gitignore, meaningful commits, and a pushed tag/release named final identifying the submitted version. |
+| Moodle upload, with the PDF plainly identifiable if an archive is accepted | output/pdf/MyMenu_Project_Report.pdf | Planned reviewed final report filename, 4-6 pages. It must be created from the current draft after review. |
 
 For December 8, bring the prepared 2-3-slide presentation and the working local app for the live demo and oral defense. A slide upload is conditional on the actual Moodle instructions.
 
-The current draft is output/pdf/MyMenu_Project_Report_Draft.pdf. Upload the reviewed final version after Step 4. Submit code through the GitHub URL. The supplied handout does not request individual JavaScript/CSS/HTML uploads, node_modules, private data, a ZIP, screenshots, or the original proposal/pitch again at this final checkpoint.
+The current draft is output/pdf/MyMenu_Project_Report_Draft.pdf. Upload the reviewed final version after Step 4. Submit code through the GitHub URL. Philippe has requested ZIP packaging, subject to the actual Moodle accepted formats. The archive must exclude node_modules, .git, private data, secrets, and temporary files. The screenshot confirms the report deadline. Proceed with the agreed ZIP plan without another screenshot checkpoint.
 
-Source: CourseProject2026.pdf, sections 6.1-6.3, plus Philippe's confirmed December 3 submission and December 8 demo dates. Additional Moodle fields/cutoff instructions have to be checked in Step 1.
+Source: docs/references/CourseProject2026_Moodle_2026-12-02.pdf, sections 6.1-6.3 and 7, plus Philippe's Moodle screenshot and confirmed December 8 demo date. Follow any additional instructions actually shown during upload.

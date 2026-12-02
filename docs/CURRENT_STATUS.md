@@ -1,6 +1,6 @@
 # Project status - December 2, 2026
 
-Philippe confirmed submission is December 3 and his demo is December 8. He authorized autonomous implementation of the complete app, with basic-course code and detailed study afterwards. The historical root PROJECT_STATUS.md and recovery snapshots are preserved.
+Philippe's Moodle screenshot confirms submission is December 3 at 11:55 PM; his assigned demo is December 8. He authorized autonomous implementation of the complete app, with basic-course code and detailed study afterwards. The historical root PROJECT_STATUS.md and recovery snapshots are preserved.
 
 ## Implemented
 
@@ -17,7 +17,7 @@ Philippe confirmed submission is December 3 and his demo is December 8. He autho
 ## Verification
 
 - All JavaScript syntax checks pass.
-- 13 automated tests pass, including API/security/upload/planner/restart/date tests and production Secure-cookie checks. See ACCEPTANCE.md for coverage.
+- 15 automated tests pass after the December 2 independent review, including expanded invalid-input, upload cleanup, assignment removal, and login rate-limit cases. See ACCEPTANCE.md and REVIEW_2026-12-02.md for coverage and limits.
 - December 2: cloned the pushed repository into an isolated ignored folder, installed dependencies with npm ci, passed syntax checks and all 13 tests, and started the clone through npm start on port 3002. Public page and health endpoint returned HTTP 200. Stopped and removed the verification clone afterwards. Installation reported zero vulnerabilities at that time.
 - Browser-tested public navigation, registration, empty menu, name-only creation, editing, planning, rescheduling, refresh, login/logout, unknown-time filtering, safe literal rendering of an HTML payload, and real file-picker upload/display.
 - Measured document widths match viewport widths at 375px and 1028px; temporary overrides were reset. No captured browser warnings/errors. Screenshot exports in this in-app browser can clip the right edge, so they are limited review aids.
@@ -32,10 +32,14 @@ Philippe explicitly approved pushing the completed project to the configured Git
 ## Remaining external or human work
 
 - Review the completed interface and PDF report content.
-- Verify a second browser and real phone.
+- Real-phone testing remains pending. Chrome login, planning, session expiry, keyboard dialog, and 320/375/768/1280-pixel layout checks passed. Automated Chrome upload was blocked by extension permission; uploads passed in the in-app browser and server tests.
 - Philippe explicitly deferred hosting until a later session together. No public URL has been deployed or public persistence verified. The prepared Render configuration is for later review.
 - Complete the proposed volunteer pilot and record actual observations. No tester participation or return-use results are claimed.
 - Prepare/review 2-3 presentation slides, rehearse the December 8 defense, and practise a small live change.
 - Verify grader access, the final pushed commit/tag, and submit the repository URL plus reviewed PDF in Moodle by December 3.
 
 Use README.md for setup, ACCEPTANCE.md for checks, DEPLOYMENT.md for hosting and backups, and DEMO.md for the local demo and final delivery steps.
+
+## Current checkpoint
+
+Independent app review is complete: fixed the stale planner cooking hint, the first-dish empty-state message, and unbroken-name phone overflow. All 15 tests pass and the fixes were rechecked in browsers. The isolated review server/data were removed; refresh the normal app to load the browser fixes. WAIT for Philippe's own tests and address any findings before moving to the report, release tag, or submission. Philippe chose a ZIP with links inside the report/README; do not block on another Moodle screenshot. Code study is handled separately with his tutor. Follow DEMO.md.

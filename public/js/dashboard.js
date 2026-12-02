@@ -230,6 +230,12 @@ function renderAll() {
   renderDishes();
   renderPlanner();
   renderNext();
+  // A dish edit can change the estimate used by an already-open planner form.
+  updateStartHint();
+  const planMessage = document.querySelector('#plan-form-message');
+  if (state.dishes.length && planMessage.textContent === 'Add a dish in My menu before planning a meal.') {
+    message('#plan-form-message', '');
+  }
 }
 
 function switchView() {

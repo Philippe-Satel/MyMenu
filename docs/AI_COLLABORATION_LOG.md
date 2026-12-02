@@ -1,5 +1,13 @@
 # AI collaboration log
 
+## December 2, 2026 - independent feature review
+
+User request: "i want you personally to do a full review of every feature of the application" and wait for his own passing tests before advancing.
+
+Reviewed source and assignment coverage, expanded regression tests, and exercised synthetic workflows in an isolated local server with the in-app browser and Chrome. Found three defects in the generated implementation: the planner form kept an old cooking suggestion after an estimate edit; its empty-state message could outlive the first dish; and an 80-character unbroken dish name stretched a phone layout. Corrected the shared render refresh/message and CSS wrapping/shrink behavior, then reproduced the affected paths to verify the fixes. These were observable defects, not speculative improvements.
+
+The expanded suite passes 15 tests. Chrome checks include 320/375/768/1280-pixel widths, planning, session expiry, and keyboard dialog dismissal. Uploads passed in the in-app browser and server tests; Chrome automation lacked file-URL permission and no settings were changed. A stopped-server save retained input and succeeded on retry after restart. Detailed evidence and limits are in REVIEW_2026-12-02.md. The next step remains blocked on Philippe's review by his explicit instruction, not on a code-understanding checkpoint.
+
 ## December 1, 2026 - complete website implementation
 
 User request: "i want you to finish the website with every feature that is intented to be in it" and "i want you to try to be as autonnamous as possible." The user retained the basic-course complexity constraint and deferred detailed study until after implementation.

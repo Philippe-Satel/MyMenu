@@ -79,7 +79,7 @@ test('Complete account, dish, upload, planning, and persistence workflow', async
     });
 
     await t.test('Dish CRUD validates direct input and preserves name-only dishes', async () => {
-      for (const body of [{ name: '' }, { name: 'rice', prepMinutes: -1 }, { name: 'rice', prepMinutes: true }, { name: 'rice', prepMinutes: 30.5 }, { name: ['rice'] }, { name: 'x'.repeat(81) }]) {
+      for (const body of [[], { name: '' }, { name: 'rice', prepMinutes: -1 }, { name: 'rice', prepMinutes: true }, { name: 'rice', prepMinutes: 30.5 }, { name: 'rice', prepMinutes: 1441 }, { name: ['rice'] }, { name: 'x'.repeat(81) }, { name: 'rice', description: 'x'.repeat(241) }, { name: 'rice', ingredients: 'x'.repeat(5001) }, { name: 'rice', instructions: 'x'.repeat(10001) }]) {
         assert.equal((await alice.request('/api/dishes', 'POST', body)).status, 400);
       }
       const result = await alice.request('/api/dishes', 'POST', { name: 'Rice', ownerId: 'another-owner' });
@@ -128,6 +128,17 @@ test('Complete account, dish, upload, planning, and persistence workflow', async
       invalidEdit.set('photo', new Blob([image], { type: 'image/png' }), 'new.png');
       assert.equal((await alice.request(`/api/dishes/${photoDish.id}`, 'PUT', invalidEdit)).status, 400);
       assert.deepEqual(await fs.readdir(path.join(directory, 'photos')), newFiles);
+      const conflictingEdit = new FormData();
+      conflictingEdit.set('name', 'Photo dish');
+      conflictingEdit.set('removePhoto', 'true');
+      conflictingEdit.set('photo', new Blob([image], { type: 'image/png' }), 'new.png');
+      assert.equal((await alice.request(`/api/dishes/${photoDish.id}`, 'PUT', conflictingEdit)).status, 400);
+      assert.deepEqual(await fs.readdir(path.join(directory, 'photos')), newFiles);
+      const extraFile = new FormData();
+      extraFile.set('name', 'Extra file');
+      extraFile.append('photo', new Blob([image], { type: 'image/png' }), 'first.png');
+      extraFile.append('photo', new Blob([image], { type: 'image/png' }), 'second.png');
+      assert.equal((await alice.request('/api/dishes', 'POST', extraFile)).status, 400);
       const tooLarge = new FormData();
       tooLarge.set('name', 'Oversized');
       tooLarge.set('photo', new Blob([Buffer.alloc(5 * 1024 * 1024 + 1)], { type: 'image/png' }), 'large.png');
@@ -162,9 +173,28 @@ test('Complete account, dish, upload, planning, and persistence workflow', async
       assert.equal((await bob.request(`/api/plans/${plan.id}`, 'DELETE')).status, 404);
     });
 
+    await t.test('Removing a planned meal keeps its dish; deleting a photographed dish removes its file', async () => {
+      const added = await alice.request('/api/plans', 'PUT', { date: '2028-02-29', slot: 'breakfast', dishId: photoDish.id });
+      assert.equal(added.status, 200);
+      assert.equal((await alice.request(`/api/plans/${added.data.plan.id}`, 'DELETE')).status, 200);
+      assert.equal((await alice.request(`/api/plans/${added.data.plan.id}`, 'DELETE')).status, 404);
+      assert.equal((await alice.request(`/api/dishes/${photoDish.id}`)).status, 200);
+      const image = await sharp({ create: { width: 12, height: 12, channels: 3, background: '#28533f' } }).png().toBuffer();
+      const form = new FormData();
+      form.set('name', 'Delete with photo');
+      form.set('photo', new Blob([image], { type: 'image/png' }), 'delete.png');
+      const created = await alice.request('/api/dishes', 'POST', form);
+      assert.equal(created.status, 201);
+      assert.equal((await fs.readdir(path.join(directory, 'photos'))).length, 1);
+      assert.equal((await alice.request(`/api/dishes/${created.data.dish.id}`, 'DELETE')).status, 200);
+      assert.equal((await fs.readdir(path.join(directory, 'photos'))).length, 0);
+      assert.equal((await alice.request(created.data.dish.photoUrl)).status, 404);
+    });
+
     await t.test('Forged changes and malformed JSON fail without crashing', async () => {
       assert.equal((await alice.request('/api/dishes', 'POST', { name: 'Forged' }, { Origin: 'https://other.example' })).status, 403);
       assert.equal((await alice.request('/api/dishes', 'POST', '{bad-json', { 'Content-Type': 'application/json' })).status, 400);
+      assert.equal((await alice.request('/api/dishes', 'POST', { name: 'x'.repeat(33000) })).status, 413);
       const correctToken = alice.token;
       alice.token = 'wrong-token';
       assert.equal((await alice.request('/api/dishes', 'POST', { name: 'Forged' })).status, 403);
@@ -188,6 +218,21 @@ test('Complete account, dish, upload, planning, and persistence workflow', async
       await alice.request('/api/auth');
       assert.equal((await alice.request('/api/auth/login', 'POST', { email: 'alice@example.com', password: 'Wrong-password-123' })).status, 401);
       assert.equal((await alice.request('/api/auth/login', 'POST', { email: 'alice@example.com', password: 'Alice-strong-123' })).status, 200);
+    });
+
+    await t.test('Repeated failed logins are limited without disabling the application', async () => {
+      await bob.request('/api/auth/logout', 'POST');
+      await bob.request('/api/auth');
+      let result;
+      for (let attempt = 0; attempt < 21; attempt += 1) {
+        result = await bob.request('/api/auth/login', 'POST', { email: 'bob@example.com', password: 'Incorrect-password-123' });
+        if (result.status === 429) break;
+        assert.equal(result.status, 401);
+      }
+      assert.equal(result.status, 429);
+      assert.match(result.data.error, /Too many login attempts/);
+      assert.equal((await alice.request('/health')).status, 200);
+      assert.equal((await alice.request('/api/menu')).status, 200);
     });
   } finally {
     await stop();

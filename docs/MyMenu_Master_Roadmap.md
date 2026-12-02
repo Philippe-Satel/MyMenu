@@ -47,22 +47,9 @@ The document spelling is MyMenu. Confirm branding before finalizing the interfac
 
 Philippe confirmed on December 1 that submission remains December 3 and his assigned demo is December 8. The November 12 checkpoint and November 26 internal target are historical dates; their earlier completion/submission is not asserted. Online deployment is a product commitment in the pitch. The course separately requires clear local setup/run instructions.
 
-## How we will work and learn
+## Working approach
 
-For each feature, follow the course loop
-
-1. Describe the user action and observable success conditions.
-2. Explain the workflow, tools, data movement, and relevant design choice.
-3. Implement a small version.
-4. Read and judge the generated code together.
-5. Run it through its normal entry point, then try invalid input and misuse.
-6. Debug, strengthen, and integrate it.
-7. Make a meaningful Git commit and update this checklist.
-8. Record an authentic AI collaboration example when a meaningful correction occurs.
-
-Learning will emphasize the development process, terminal, Git/GitHub, browser debugging, HTTP requests, persistence, hosting, deployment, and troubleshooting. Explain unfamiliar code and algorithms when introduced. Use Java comparisons when helpful. At each phase, Philippe should be able to explain the workflow and perform one related task himself.
-
-Completion means the behavior works, relevant failures are handled, course requirements are satisfied, and Philippe can explain the important implementation choices. Understanding and remaining gaps should be recorded honestly.
+The AI implements and fixes the app, verifies behaviour against the assignment, maintains documentation and Git, and prepares deliverables. Philippe reviews the interface, provides feedback and Moodle details, confirms account access, and completes the academic submission and presentation. He will handle code study separately with his private tutor. The active shared roadmap has no code-study checkpoint.
 
 ## 1. Establish the starting point
 
@@ -74,7 +61,6 @@ Completion means the behavior works, relevant failures are handled, course requi
 - [ ] Convert the product scope into user workflows and acceptance checks.
 - [ ] Agree on unresolved small product rules, including meal-slot labels, multiple dishes per slot, duplicate names, filter boundaries, and missing-time behavior.
 
-Learn how to read a specification, distinguish course obligations from product decisions, and control the scope of an MVP.
 
 ## 2. Set up the development workflow
 
@@ -88,7 +74,6 @@ Learn how to read a specification, distinguish course obligations from product d
 - [x] Start the smallest working Express app locally, load it in the browser, and make the initial commit.
 - [x] Start a short decision log, issue list, and AI collaboration log within the repository documentation.
 
-Learn local versus remote repositories, commits, pushes, dependency installation, environment variables, and starting/stopping a local server. Use a simple Git workflow appropriate to a solo project.
 
 ## 3. Design the screens and data flow
 
@@ -101,7 +86,6 @@ Learn local versus remote repositories, commits, pushes, dependency installation
 - [x] Decide how a save operation and dish deletion keep JSON records and image files consistent.
 - [x] Define local date/time handling, next-meal selection, and start-time calculations, including previous-day results.
 
-Learn how wireframes become screens and how a browser action travels through the server to stored data. Keep a simple architecture diagram for the report.
 
 ## 4. Build the November 12 milestone
 
@@ -119,7 +103,6 @@ Learn how wireframes become screens and how a browser action travels through the
 
 Milestone acceptance follows the course's working-front-end plus authentication-skeleton requirement. The proposal also targets progressive meal-entry, menu, and planner interactions. Verify their actual state before presenting them.
 
-Learn browser inspection, CSS debugging, DOM events, HTTP requests, and demonstrating an unfinished product accurately.
 
 ## 5. Complete reliable storage and account behavior
 
@@ -132,7 +115,6 @@ Learn browser inspection, CSS debugging, DOM events, HTTP requests, and demonstr
 - [x] Confirm saved data remains available after an application restart.
 - [x] Verify unauthenticated requests cannot access the dashboard or private endpoints.
 
-Learn password hashing, sessions/cookies, authentication versus authorization, file persistence, and why simultaneous writes need coordination.
 
 ## 6. Complete personal dish management
 
@@ -145,7 +127,6 @@ Learn password hashing, sessions/cookies, authentication versus authorization, f
 - [x] Handle empty collections, no search results, invalid values, unavailable records, and failed saves.
 - [x] Verify ownership on every dish read and mutation, including direct requests with modified IDs.
 
-Learn CRUD, request methods, validation, and keeping the displayed interface consistent with the server's saved state.
 
 ## 7. Complete the weekly planner
 
@@ -160,7 +141,6 @@ Learn CRUD, request methods, validation, and keeping the displayed interface con
 - [x] Reject references to missing dishes and dishes belonging to another user.
 - [x] Verify planner changes survive refreshes and server restarts.
 
-Learn relationships between records, dates versus durations, and how to translate ambiguous product behavior into explicit rules.
 
 ## 8. Complete private photo handling
 
@@ -172,7 +152,6 @@ Learn relationships between records, dates versus durations, and how to translat
 - [x] Verify upload failures produce useful feedback and text-only dishes remain usable.
 - [x] Test direct image requests from another account and attempts to access unexpected paths/files.
 
-Learn multipart uploads, file paths, private asset delivery, and the difference between a browser URL and a server storage path.
 
 ## 9. Review security and test the integrated app
 
@@ -187,7 +166,6 @@ Learn multipart uploads, file paths, private asset delivery, and the difference 
 - [x] Preserve concise test results and reproduce/fix any discovered bugs.
 - [ ] Reach the proposal's November 26 integration target or record remaining work explicitly.
 
-Learn a repeatable test procedure, the Network panel, reproducible bug reports, and security review grounded in actual requests. Use focused automated checks where they catch important regressions.
 
 ## 10. Deploy and run a small pilot
 
@@ -203,7 +181,6 @@ Learn a repeatable test procedure, the Network panel, reproducible bug reports, 
 - [ ] Ask testers to add three dishes and plan meals. Observe confusion, failures, usefulness, and return use where time permits.
 - [ ] Record actual pilot participation and feedback. Fix the highest-priority issues and retest them.
 
-Learn hosting, deployment versus running locally, configuration, persistent disks, logs, backups, and rollback. Explain service costs before choosing any paid plan. Pilot findings and commercial assumptions must reflect what was actually measured.
 
 ## 11. Complete the report and submission package
 
@@ -219,16 +196,12 @@ Learn hosting, deployment versus running locally, configuration, persistent disk
 - [ ] Make the repository available to the instructor and TA through collaborators or public access, as required.
 - [ ] Submit the repository URL and required report through Moodle according to the current instructions.
 
-Learn reproducibility, technical documentation, evidence selection, and the difference between implemented behavior and future plans.
 
 ## 12. Rehearse, freeze, and finish
 
 - [ ] Prepare 2–3 presentation slides covering the product, architecture, and hardest problem solved.
 - [ ] Prepare a short reliable demo with the main workflow, one gracefully handled edge case, and one working security measure.
 - [ ] Rehearse within the course's approximately 8–10 minute demo/presentation/defense format.
-- [ ] Walk through every project file and explain its purpose and important code.
-- [ ] Practice explaining ownership checks, sessions, JSON writes, DOM updates, and the planner's time logic.
-- [ ] Practice making a small live change and verifying it.
 - [ ] Prepare local demo data and a working local run for the presentation.
 - [ ] Run the final acceptance checklist below and fix remaining required defects.
 - [ ] Create and push the GitHub tag or release named `final` at the December 3 code freeze, pointing to the verified commit.
@@ -236,7 +209,6 @@ Learn reproducibility, technical documentation, evidence selection, and the diff
 - [ ] Complete the assigned demo and defense on the scheduled December 1–3 date.
 - [ ] Record known limitations and preserve the final deliverables.
 
-Learn releases and tags, presenting a product, diagnosing live problems, and taking responsibility for the delivered version.
 
 ## Final course acceptance checklist
 
@@ -260,6 +232,8 @@ Learn releases and tags, presenting a product, diagnosing live problems, and tak
 
 ## Current next action
 
-Follow docs/DEMO.md for the ordered remaining steps, owners, completion checks, and exact final upload list. It covers the December 3 submission first and December 8 defense preparation afterwards.
+Follow docs/DEMO.md for the ordered remaining steps, owners, completion checks, and exact final upload list. The December 2 Moodle screenshot confirms December 3 at 11:55 PM; Philippe chose ZIP packaging with repository links in the PDF/README; proceed without another upload-format checkpoint. Philippe has arranged code study with a private tutor; the shared workflow proceeds through app review and delivery. It covers the December 3 submission first and December 8 defense preparation afterwards.
 
-December 1: the local app features are implemented with 13 passing automated tests and real-browser workflow checks. Philippe confirmed submission December 3 and his demo December 8. Review the app and five-page report draft, complete second-browser/real-phone checks, arrange authorized persistent hosting and the pilot, and finish slides, grader access, final Git tag, and Moodle submission. See CURRENT_STATUS.md, ACCEPTANCE.md, DEPLOYMENT.md, and DEMO.md for evidence and remaining limits. Detailed study and live-change practice are still needed before the defense.
+December 1: the local app features are implemented with 13 passing automated tests and real-browser workflow checks. Philippe confirmed submission December 3 and his demo December 8. Review the app and five-page report draft, complete second-browser/real-phone checks, arrange authorized persistent hosting and the pilot, and finish slides, grader access, final Git tag, and Moodle submission. See CURRENT_STATUS.md, ACCEPTANCE.md, DEPLOYMENT.md, and DEMO.md for evidence and remaining limits. Philippe handles his personal defense preparation with his tutor.
+
+December 2 independent review: fixed stale planner hints, a stale first-dish message, and long-name phone overflow. The expanded suite passes 15 tests; Chrome core checks and multiple viewport widths passed. See REVIEW_2026-12-02.md. Wait for Philippe's own testing before moving to the report or submission.

@@ -1,8 +1,10 @@
-# Acceptance evidence - December 1, 2026
+# Acceptance evidence - updated December 2, 2026
+
+The independent December 2 review is recorded in REVIEW_2026-12-02.md. It found and fixed a stale planner hint, a stale empty-state message, and long-name phone overflow. The expanded suite now passes 15 tests. Core workflows were checked in the in-app browser, with additional Chrome login/planner/session/keyboard/layout checks. Await Philippe's own results before proceeding to the report or submission.
 
 ## Automated checks
 
-Run `npm run check` for JavaScript syntax and `npm test` for the meaningful application regressions. Tests create isolated temporary data under tests/.runtime-*, use temporary localhost ports, and remove their own data. They do not edit your real accounts or menu. The integrated suite currently has 13 passing tests, counting its subtests. Reinstallation from the project-local offline cache succeeded on December 1. On December 2, a fresh clone of the pushed GitHub repository also passed `npm ci --cache .npm-cache --no-fund`, syntax checks, all 13 tests, and the normal npm start entry point. Its public page and health endpoint returned HTTP 200 on an isolated port. The verification server and clone were then removed.
+Run `npm run check` for JavaScript syntax and `npm test` for the meaningful application regressions. Tests create isolated temporary data under tests/.runtime-*, use temporary localhost ports, and remove their own data. They do not edit your real accounts or menu. The integrated suite currently has 15 passing tests, counting its subtests. Reinstallation from the project-local offline cache succeeded on December 1. Earlier on December 2, a fresh clone of the then-pushed GitHub repository also passed `npm ci --cache .npm-cache --no-fund`, syntax checks, the earlier 13-test suite, and the normal npm start entry point. Its public page and health endpoint returned HTTP 200 on an isolated port. The verification server and clone were then removed.
 
 Covered by tests:
 
@@ -36,7 +38,7 @@ Verified in the in-app browser against the real local server:
 - Refreshed the final port-3000 app and verified that an uploaded image stays inside its art region, with the card text below it.
 - Corrected a CSS specificity/order conflict that displayed a hidden photo-removal checkbox. After reload, it is absent when the dish has no photo.
 
-Browser screenshot exports can crop the right edge in the in-app browser. Saved images in ignored docs/checks are review aids with that limit. Layout measurements and observed controls are recorded separately. A second browser, real phone, and deployed HTTPS service still need their final checks.
+Browser screenshot exports can crop the right edge in the in-app browser. Layout measurements and observed controls are recorded separately. Chrome was subsequently checked at 320, 375, 768, and 1280 pixels, including a long name, login, planning, and expired sessions. Chrome's automated upload was limited by extension permission; in-app uploads and server upload tests passed. A real phone and deployed HTTPS service remain untested.
 
 ## Manual final acceptance
 
