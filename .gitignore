@@ -3,6 +3,7 @@ node_modules/
 docs/checks/
 tests/.runtime-*/
 tmp/
+output/submission/
 .env
 .env.*
 !.env.example

@@ -53,7 +53,7 @@ def next_page():
 
 story.append(paragraph('MyMenu', 'ReportTitle'))
 p(f'SOEN 287 - Web Programming - Fall 2026<br/>Philippe Satel - Individual project<br/>{"Project report" if args.final else "Report for final review"} - December 2, 2026')
-p('Repository: <link href="https://github.com/Philippe-Satel/MyMenu" color="#244b3d">https://github.com/Philippe-Satel/MyMenu</link><br/>Release identifier: <b>final</b>, to be created at code freeze after report review.' if not args.final else 'Repository: <link href="https://github.com/Philippe-Satel/MyMenu" color="#244b3d">https://github.com/Philippe-Satel/MyMenu</link><br/>Graded release identifier: <b>final</b>.')
+p('Repository: <link href="https://github.com/Philippe-Satel/MyMenu" color="#244b3d">https://github.com/Philippe-Satel/MyMenu</link><br/>Release identifier: <b>final</b>, to be created at code freeze after report review.' if not args.final else 'Repository: <link href="https://github.com/Philippe-Satel/MyMenu" color="#244b3d">https://github.com/Philippe-Satel/MyMenu</link><br/>Graded release identifier: <link href="https://github.com/Philippe-Satel/MyMenu/tree/final" color="#244b3d"><b>final</b></link>.')
 heading('Product and intended users')
 p('MyMenu helps students who already cook organise familiar dishes and manually plan meals. A dish requires only a name. Optional notes, a photo, and a preparation estimate can be added gradually. The weekly planner connects that collection to local calendar dates and meal slots.')
 heading('Implemented workflow')
