@@ -260,4 +260,6 @@ Learn releases and tags, presenting a product, diagnosing live problems, and tak
 
 ## Current next action
 
+Follow docs/DEMO.md for the ordered remaining steps, owners, completion checks, and exact final upload list. It covers the December 3 submission first and December 8 defense preparation afterwards.
+
 December 1: the local app features are implemented with 13 passing automated tests and real-browser workflow checks. Philippe confirmed submission December 3 and his demo December 8. Review the app and five-page report draft, complete second-browser/real-phone checks, arrange authorized persistent hosting and the pilot, and finish slides, grader access, final Git tag, and Moodle submission. See CURRENT_STATUS.md, ACCEPTANCE.md, DEPLOYMENT.md, and DEMO.md for evidence and remaining limits. Detailed study and live-change practice are still needed before the defense.
