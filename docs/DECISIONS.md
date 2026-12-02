@@ -50,3 +50,8 @@ Completed the AI review and three fixes; see REVIEW_2026-12-02.md. Await Philipp
 ## December 2, 2026 - review checkpoint completed
 
 Philippe reported all his refreshed-app tests passed and asked for another AI review. That second pass corrected partial-first-week navigation and passed 18 automated tests plus targeted browser rechecks. Both review owners have completed their checks; proceed to report review after saving these results. No final tag or submission was created during the review.
+
+
+## December 2, 2026 - report approved and final release authorized
+
+Philippe approved all five report pages. Proceed with the roadmap's final export, grader-access verification, release tag, and clean ZIP. Final PDF retains approved content while replacing draft labels and making the final-tag label clickable. Public GitHub access is verified anonymously. Package committed files from the final reference; preserve original/draft files in the repository but omit them and all runtime/private data from the upload ZIP. Require exact source/report hash checks against the tested candidate before handoff. Actual Moodle submission awaits Philippe's upload and confirmation.

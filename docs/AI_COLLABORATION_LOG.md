@@ -54,3 +54,8 @@ After Philippe confirmed his latest app tests passed and asked what comes next, 
 ## December 2, 2026 - independent report recheck
 
 Philippe asked the AI to recheck the report while he reviews it independently and said he will announce approval. Crosschecked the five-page draft with the assignment, approved proposal/pitch, actual source/data model, and recorded 18-test/browser evidence. Re-rendered all five pages and verified section coverage, author, clickable repository URL, glyph extraction, and word bounds using existing PDF tools. No corrections or PDF changes were needed. Await explicit report approval before final export, final tag, or packaging.
+
+
+## December 2, 2026 - approved report and release packaging
+
+Philippe approved the report: "oh ok, the 5 pages are good." Exported the final PDF with the approved content preserved; only review/final labels and the release link changed. Inspected all five final pages and checked author, page count, text equivalence, and both GitHub links. Verified the repository is public with an anonymous GitHub API request. Replaced laptop-specific README setup with portable extracted-folder instructions. Added a small standard-library packaging script that reads allowlisted committed files, records hashes, and excludes runtime/private/draft/recovery content. A freshly extracted candidate passed npm ci, syntax checks, all 18 tests, normal startup, route protection, and demo seed/login. Final delivery uses the final tag and validates the resulting archive against that source. No Moodle submission or hosted/pilot result is claimed.

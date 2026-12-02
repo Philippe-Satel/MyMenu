@@ -26,7 +26,7 @@ Requires Node.js 22.9+ and npm; verified with Node 24.16.0. Dependencies are ins
 
 ## Contents and verification
 
-Included: approved report, runnable server/browser source, locked dependency list, configuration example, tests, setup instructions, AI collaboration log, test/review evidence, and project reference documents. All 18 automated tests passed; browser checks and their limits are documented in `docs/REVIEW_2026-12-02.md`.
+Included: approved report, runnable server/browser source, locked dependency list, configuration example, tests, setup instructions, AI collaboration log, test/review evidence, and project reference documents. All 18 automated tests passed from a freshly extracted candidate ZIP; the normal start command and demo setup also passed. See `docs/SUBMISSION_CHECKS.md`. Browser checks and their limits are documented in `docs/REVIEW_2026-12-02.md`.
 
 Excluded: installed dependencies, `.git`, caches, `.env`, private accounts/photos/sessions, temporary files, recovery snapshots, obsolete status notes, and report drafts. The archive is generated from committed Git files, not from local runtime folders.
 

@@ -53,3 +53,8 @@ Browser screenshot exports can crop the right edge in the in-app browser. Layout
 8. Restart one server, log in, and confirm persisted data.
 9. Repeat core flows at phone width with keyboard navigation. Test in a second browser.
 10. Repeat on the hosted URL and after a hosting restart once deployment is available.
+
+
+## Approved final package preflight - December 2
+
+Philippe approved the report. A clean ZIP candidate from commit 5b695985e181ca72cbafd6b9e40f49a915d58b96 was extracted into docs/checks/final-package; npm ci, syntax checks, all 18 tests, and normal startup on port 3002 passed. Public/auth/private route checks passed. With the server stopped, demo seeding twice preserved data, and login after restart returned six dishes and one planned meal. The normal port-3000 app stayed available. See SUBMISSION_CHECKS.md for the final archive/tag identity checks and remaining Moodle confirmation.

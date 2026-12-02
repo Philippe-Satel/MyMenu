@@ -25,6 +25,7 @@ documents = {
     'output/pdf/MyMenu_Project_Report.pdf',
     'docs/ACCEPTANCE.md', 'docs/AI_COLLABORATION_LOG.md',
     'docs/REVIEW_2026-12-02.md', 'docs/DEPLOYMENT.md',
+    'docs/SUBMISSION_CHECKS.md',
     'docs/references/CourseProject2026_Moodle_2026-12-02.pdf',
     'MyMenu Project Final Proposal.pdf', 'MyMenu_Pitch_Deck_Complete_Final.pdf',
 }

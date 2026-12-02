@@ -12,7 +12,7 @@ Philippe's Moodle screenshot confirms submission is December 3 at 11:55 PM; his 
 - Monday-based weekly planner, date/slot/dish/time assignment, moving and replacing occupied slots with confirmation, assignment removal, next meal, and conditional cooking-start suggestions including previous dates.
 - Private JSON persistence with validation, sequential temporary-file/rename updates, consistent dish/plan deletion, per-user authorization, CSRF/origin protection, and controlled API errors.
 - Render single-instance/persistent-disk manifest, deployment/backup instructions, demo seeding command, and demo/submission checklist.
-- Five-page PDF report draft refreshed December 2 at output/pdf/MyMenu_Project_Report_Draft.pdf: clickable GitHub URL, architecture, actual data/API model, security review, 18-test and Chrome evidence, four authentic AI examples, honest deployment/pilot limits, and run instructions. All five pages rendered and inspected; PDF structure/text/link checks passed. Philippe's factual-content review remains pending. The original December 1 draft is preserved under docs/recovery/.
+- Philippe approved the five-page report on December 2. Final PDF: output/pdf/MyMenu_Project_Report.pdf. Approved content is preserved; final labels and clickable repository/final-tag links are verified. All five final pages were rendered and inspected. Drafts and historical originals remain separate and are excluded from the submission ZIP.
 
 ## Verification
 
@@ -31,19 +31,23 @@ Philippe explicitly approved pushing the completed project to the configured Git
 
 ## Remaining external or human work
 
-- Review the completed interface and PDF report content.
+- App and report reviews are complete and approved by Philippe.
 - Real-phone testing remains pending. Chrome login, planning, session expiry, keyboard dialog, and 320/375/768/1280-pixel layout checks passed. Automated Chrome upload was blocked by extension permission; uploads passed in the in-app browser and server tests.
 - Philippe explicitly deferred hosting until a later session together. No public URL has been deployed or public persistence verified. The prepared Render configuration is for later review.
 - Complete the proposed volunteer pilot and record actual observations. No tester participation or return-use results are claimed.
 - Prepare/review 2-3 presentation slides, rehearse the December 8 defense, and practise a small live change.
-- Verify grader access, the final pushed commit/tag, and submit the repository URL plus reviewed PDF in Moodle by December 3.
+- Public repository access is verified anonymously. Finish the final-tag/archive identity checks and have Philippe upload the clean ZIP, then confirm Moodle receipt by December 3 at 11:55 PM.
 
 Use README.md for setup, ACCEPTANCE.md for checks, DEPLOYMENT.md for hosting and backups, and DEMO.md for the local demo and final delivery steps.
 
 ## Current checkpoint
 
-Philippe again confirmed that his latest app tests passed. App review is complete. The report draft has now been updated against the latest code, 18-test evidence, and the December 2 Moodle assignment. It is five pages, visually checked, and ready for his factual review at output/pdf/MyMenu_Project_Report_Draft.pdf. Ask him to confirm the author/product details, feature and limitation claims, and four AI collaboration examples, or provide corrections. After that, export the approved final PDF, verify grader access, freeze/tag the reviewed version, and prepare the agreed clean ZIP. No final PDF, final tag, hosting, or Moodle submission has been claimed. Code study remains separate with his tutor.
+Philippe approved the five-page report. Final PDF is exported and checked. GitHub is public and anonymously accessible. A fresh extracted candidate passed dependency installation, syntax checks, all 18 tests, normal startup, route checks, and demo seeding/login. Release preparation now freezes the reviewed commit under the final tag and creates the clean ZIP from that exact reference. Verify remote tag/manifest/runtime hashes before handoff; instructions are in SUBMISSION.md and docs/SUBMISSION_CHECKS.md. Then Philippe uploads output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip in Moodle and returns the completed-submission confirmation. Do not claim actual Moodle submission until that confirmation arrives. After submission, presentation slides are the next course deliverable. Hosting remains deferred; code study stays separate with his tutor.
 
 ## Independent report recheck - December 2
 
 At Philippe's request, rechecked the unchanged five-page draft against the Moodle handout's report checklist, the original proposal and pitch, current source/routes/schema, test definitions, and recorded browser/test evidence. All requested report sections are present, including four authentic AI correction examples and honest pending hosting/pilot/phone limits. Re-rendered and visually inspected all five pages; author, page count, section text, clickable repository URL, readable glyphs, and all 1,634 word boxes within page margins passed. No report correction was needed. The optional PyMuPDF check was unavailable, so used the existing Poppler bounding-box output instead; no dependencies were installed. Philippe is reviewing independently and will explicitly approve. Do not export the final PDF, create the final tag, or move to submission packaging until that approval arrives.
+
+## Report approved and release verification - December 2
+
+Philippe said, "oh ok, the 5 pages are good." This resolves the earlier pending approval. The final report was exported with content comparison and five-page visual verification. Public GitHub access returned HTTP 200 without authentication and private=false. The clean candidate ZIP installed and passed all 18 tests and normal startup/demo checks; final-tag publication and archive identity are the release handoff checks. Moodle upload remains a human step.

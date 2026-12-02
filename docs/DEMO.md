@@ -1,6 +1,6 @@
 # MyMenu final steps and submission checklist
 
-Updated December 2, 2026. Follow these steps in order. Submission is December 3 at 11:55 PM as shown in Moodle, and Philippe's assigned demo is December 8. The December 2 screenshot confirms the deadline and asks for the final report. Philippe chose a ZIP containing the source, reviewed PDF, setup instructions, and repository links; adjust only if Moodle rejects that format. The app is implemented and pushed. The final report and release tag are still pending review. Philippe will handle code study with his private tutor. Our shared checkpoints focus on app review, fixes, the report, and submission.
+Updated December 2, 2026. Follow these steps in order. Submission is December 3 at 11:55 PM as shown in Moodle, and Philippe's assigned demo is December 8. The December 2 screenshot confirms the deadline and asks for the final report. Philippe chose a ZIP containing the source, reviewed PDF, setup instructions, and repository links; adjust only if Moodle rejects that format. The app is implemented and pushed. The final report is approved and exported. App/report reviews are complete; release/archive verification and Moodle submission are the active delivery steps. Philippe will handle code study with his private tutor. Our shared checkpoints focus on app review, fixes, the report, and submission.
 
 ## 1. Use the agreed submission package
 
@@ -12,7 +12,7 @@ Finished for planning purposes. The archive is prepared after app/report review 
 
 ## 2. Review the complete app
 
-App review complete: Philippe reported that all his refreshed-app checks passed. His requested second AI pass found and corrected a partial-first-week navigation bug, rechecked the earlier three fixes, and passed all 18 tests. See REVIEW_2026-12-02.md for evidence and limits. The list below records the review scope, not another required full retest. Refresh the app for the latest calendar fix. Report review is next.
+App review complete: Philippe reported that all his refreshed-app checks passed. His requested second AI pass found and corrected a partial-first-week navigation bug, rechecked the earlier three fixes, and passed all 18 tests. See REVIEW_2026-12-02.md for evidence and limits. The list below records the review scope, not another required full retest. Refresh the app for the latest calendar fix. Report review has since been approved; prepare the release and Moodle upload.
 
 Philippe opens http://127.0.0.1:3000. For examples, use demo@mymenu.test with password Demo-menu-2026!. Create separate test accounts to check registration and an initially empty personal menu.
 
@@ -44,17 +44,17 @@ Finished when the reported issues are resolved or any unavoidable limitation is 
 
 The draft was refreshed December 2 after both AI review passes and Philippe's repeated passing tests. It now records all 18 tests, current Chrome checks and their limits, four documented AI corrections, and a clickable repository link. All five pages and PDF link/text checks passed. Philippe reads output/pdf/MyMenu_Project_Report_Draft.pdf. It currently has five pages. Review the author/product details, feature claims, limitations, security demonstration, and four AI collaboration examples. Check that the explanation matches what you can demonstrate and the actual record of AI help. Ask about any unclear or inaccurate claim.
 
-The AI revises the report from that feedback and exports the reviewed final file as output/pdf/MyMenu_Project_Report.pdf. That final filename is planned and does not exist yet. Keep the draft separate.
+Philippe approved the five pages. The AI exported output/pdf/MyMenu_Project_Report.pdf and checked all five pages, the author, preserved approved content, and both GitHub links. This final file exists; the draft stays separate.
 
 The final report must include the product and intended users, implemented features, architecture diagram, actual JSON/file model, security self-review, one defended attack, three to five AI examples with prompts/generated output/corrections and reasons, limitations/future work, and run instructions. The pair contribution statement is unnecessary for this solo project.
 
 Hosting and pilot results must reflect their actual state. Do not present planned deployment or uncollected feedback as completed work. Any voluntary tester feedback available before finalization can be recorded honestly, including the actual number of participants.
 
-Finished when the reviewed PDF is 4-6 pages, opens correctly, and accurately describes the submitted app.
+Completed December 2: approved final report is five pages and passed the recorded content/layout/link checks.
 
 ## 5. Confirm the graders can access GitHub
 
-Philippe checks https://github.com/Philippe-Satel/MyMenu. Make the repository public or add the instructor and TA as collaborators, according to the course instructions. For a public repository, test the link in a signed-out/private window. For a private repository, confirm the intended grader accounts and their access.
+Completed December 2: an unauthenticated GitHub API request returned HTTP 200 and private=false for https://github.com/Philippe-Satel/MyMenu. No collaborator invitation is needed for this public repository.
 
 Finished when graders can access the repository and its files. A successful push from Philippe's laptop alone does not verify grader access.
 
@@ -109,10 +109,14 @@ By December 3 at 11:55 PM, provide these required items in the agreed ZIP packag
 | Destination | Exact item | Required final state |
 | --- | --- | --- |
 | Moodle link/text field, or repository information file in an accepted archive | https://github.com/Philippe-Satel/MyMenu | Grader-accessible repository with source, README, .gitignore, meaningful commits, and a pushed tag/release named final identifying the submitted version. |
-| Moodle upload, with the PDF plainly identifiable if an archive is accepted | output/pdf/MyMenu_Project_Report.pdf | Planned reviewed final report filename, 4-6 pages. It must be created from the current draft after review. |
+| Moodle upload, with the PDF plainly identifiable if an archive is accepted | output/pdf/MyMenu_Project_Report.pdf | Approved final report, five pages, exported and checked on December 2. |
 
 For December 8, bring the prepared 2-3-slide presentation and the working local app for the live demo and oral defense. A slide upload is conditional on the actual Moodle instructions.
 
-The current draft is output/pdf/MyMenu_Project_Report_Draft.pdf. Upload the reviewed final version after Step 4. Submit code through the GitHub URL. Philippe has requested ZIP packaging, subject to the actual Moodle accepted formats. The archive must exclude node_modules, .git, private data, secrets, and temporary files. The screenshot confirms the report deadline. Proceed with the agreed ZIP plan without another screenshot checkpoint.
+The approved final report is output/pdf/MyMenu_Project_Report.pdf. The draft is retained only for history and is excluded from the ZIP. Submit code through the GitHub URL. Philippe has requested ZIP packaging, subject to the actual Moodle accepted formats. The archive must exclude node_modules, .git, private data, secrets, and temporary files. The screenshot confirms the report deadline. Proceed with the agreed ZIP plan without another screenshot checkpoint.
 
 Source: docs/references/CourseProject2026_Moodle_2026-12-02.pdf, sections 6.1-6.3 and 7, plus Philippe's Moodle screenshot and confirmed December 8 demo date. Follow any additional instructions actually shown during upload.
+
+## Active upload handoff
+
+Use output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip, built from the final tag after release verification. It contains one MyMenu folder with the final report at output/pdf/MyMenu_Project_Report.pdf, runnable source, README/SUBMISSION instructions, reference documents, and verification records. Repository and final-tag links are inside the README, submission note, and PDF. Upload this ZIP through Add submission, complete Moodle's save/submit confirmations, and return a screenshot of the resulting completed-submission status. The ZIP is the intended upload; use the standalone final PDF only if Moodle explicitly requires it separately. The exact archive is checked against its source tag before delivery.
