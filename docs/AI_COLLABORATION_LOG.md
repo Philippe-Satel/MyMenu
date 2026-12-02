@@ -44,3 +44,8 @@ Verification limits: Philippe's review and understanding are pending. This is an
 User request: "i refreshed and re tested everything and all passed on my end ... go on and test again in this updated version."
 
 Rechecked the updated version with isolated data and expanded the automated suite from 15 to 18 tests for additional image formats/limits, transaction rollback/concurrent slot saves, supported dates, and Unicode passwords. All passed. Browser testing found an off-by-one-week boundary: the previous Monday was outside the supported range even though the last two days of that week were valid. Changed the navigation bound to use the previous week's last day and clamped the selected date to January 1, 2000. Reproduced the exact browser sequence to verify the correction, rechecked the earlier fixes and responsive widths, and recorded the evidence in REVIEW_2026-12-02.md. No features were added or private data altered. App review is now complete; the report remains a later checkpoint.
+
+
+## December 2, 2026 - report review preparation
+
+After Philippe confirmed his latest app tests passed and asked what comes next, the AI refreshed the report draft against the current code and assignment. Replaced stale 13-test/second-browser statements with 18-test and Chrome evidence, added the GitHub link, disclosed AI assistance for code/tests/report drafting, selected four authentic corrections, and retained the actual hosting/pilot/phone limits. A first render spilled one reference onto a sixth page; shortened delivery prose to keep five complete pages. Rendered and inspected all five pages, checked extracted sections and the PDF link, and preserved the December 1 draft. Factual review by Philippe remains pending before final export/tagging/submission.

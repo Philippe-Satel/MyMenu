@@ -42,7 +42,7 @@ Finished when the reported issues are resolved or any unavoidable limitation is 
 
 ## 4. Review and finalize the PDF report
 
-Philippe reads output/pdf/MyMenu_Project_Report_Draft.pdf. It currently has five pages. Review the author/product details, feature claims, limitations, security demonstration, and four AI collaboration examples. Check that the explanation matches what you can demonstrate and the actual record of AI help. Ask about any unclear or inaccurate claim.
+The draft was refreshed December 2 after both AI review passes and Philippe's repeated passing tests. It now records all 18 tests, current Chrome checks and their limits, four documented AI corrections, and a clickable repository link. All five pages and PDF link/text checks passed. Philippe reads output/pdf/MyMenu_Project_Report_Draft.pdf. It currently has five pages. Review the author/product details, feature claims, limitations, security demonstration, and four AI collaboration examples. Check that the explanation matches what you can demonstrate and the actual record of AI help. Ask about any unclear or inaccurate claim.
 
 The AI revises the report from that feedback and exports the reviewed final file as output/pdf/MyMenu_Project_Report.pdf. That final filename is planned and does not exist yet. Keep the draft separate.
 

@@ -12,7 +12,7 @@ Philippe's Moodle screenshot confirms submission is December 3 at 11:55 PM; his 
 - Monday-based weekly planner, date/slot/dish/time assignment, moving and replacing occupied slots with confirmation, assignment removal, next meal, and conditional cooking-start suggestions including previous dates.
 - Private JSON persistence with validation, sequential temporary-file/rename updates, consistent dish/plan deletion, per-user authorization, CSRF/origin protection, and controlled API errors.
 - Render single-instance/persistent-disk manifest, deployment/backup instructions, demo seeding command, and demo/submission checklist.
-- Five-page PDF report draft at output/pdf/MyMenu_Project_Report_Draft.pdf, with architecture, actual data/API model, security review, four authentic AI examples, limitations, and run instructions. All five rendered pages were inspected. Philippe's content review remains pending.
+- Five-page PDF report draft refreshed December 2 at output/pdf/MyMenu_Project_Report_Draft.pdf: clickable GitHub URL, architecture, actual data/API model, security review, 18-test and Chrome evidence, four authentic AI examples, honest deployment/pilot limits, and run instructions. All five pages rendered and inspected; PDF structure/text/link checks passed. Philippe's factual-content review remains pending. The original December 1 draft is preserved under docs/recovery/.
 
 ## Verification
 
@@ -42,4 +42,4 @@ Use README.md for setup, ACCEPTANCE.md for checks, DEPLOYMENT.md for hosting and
 
 ## Current checkpoint
 
-Philippe reported that all his refreshed-app checks passed, then requested a second independent review. That pass is complete: fixed navigation back to January 1-2, 2000, rechecked the earlier three fixes and responsive layouts, and passed all 18 automated tests. Review servers and synthetic data were removed. Refresh the regular app for the latest calendar fix. The next checkpoint is report review/finalization, including updating its old 13-test claim. No final tag or submission has been created. ZIP packaging with links inside the report/README is agreed; code study is handled separately with his tutor. Follow DEMO.md.
+Philippe again confirmed that his latest app tests passed. App review is complete. The report draft has now been updated against the latest code, 18-test evidence, and the December 2 Moodle assignment. It is five pages, visually checked, and ready for his factual review at output/pdf/MyMenu_Project_Report_Draft.pdf. Ask him to confirm the author/product details, feature and limitation claims, and four AI collaboration examples, or provide corrections. After that, export the approved final PDF, verify grader access, freeze/tag the reviewed version, and prepare the agreed clean ZIP. No final PDF, final tag, hosting, or Moodle submission has been claimed. Code study remains separate with his tutor.

@@ -1,4 +1,5 @@
-"""Build the course report draft from verified implementation facts."""
+"""Build the reviewed course report; --final exports the approved submission copy."""
+import argparse
 from pathlib import Path
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -8,7 +9,10 @@ from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / 'output/pdf/MyMenu_Project_Report_Draft.pdf'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--final', action='store_true', help='Export the approved final copy instead of a review draft.')
+args = parser.parse_args()
+OUTPUT = ROOT / ('output/pdf/MyMenu_Project_Report.pdf' if args.final else 'output/pdf/MyMenu_Project_Report_Draft.pdf')
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 GREEN = colors.HexColor('#244b3d')
 INK = colors.HexColor('#252b27')
@@ -48,8 +52,8 @@ def next_page():
     story.append(PageBreak())
 
 story.append(paragraph('MyMenu', 'ReportTitle'))
-p('SOEN 287 - Fall 2026<br/>Philippe Satel<br/>Implementation report draft - December 1, 2026')
-p('Submission deadline confirmed by the author: December 3. Assigned demo confirmed by the author: December 8. This draft records implemented behaviour and observed checks. Philippe must review the explanations and final submission details before submitting.')
+p(f'SOEN 287 - Web Programming - Fall 2026<br/>Philippe Satel - Individual project<br/>{"Project report" if args.final else "Report for final review"} - December 2, 2026')
+p('Repository: <link href="https://github.com/Philippe-Satel/MyMenu" color="#244b3d">https://github.com/Philippe-Satel/MyMenu</link><br/>Release identifier: <b>final</b>, to be created at code freeze after report review.' if not args.final else 'Repository: <link href="https://github.com/Philippe-Satel/MyMenu" color="#244b3d">https://github.com/Philippe-Satel/MyMenu</link><br/>Graded release identifier: <b>final</b>.')
 heading('Product and intended users')
 p('MyMenu helps students who already cook organise familiar dishes and manually plan meals. A dish requires only a name. Optional notes, a photo, and a preparation estimate can be added gradually. The weekly planner connects that collection to local calendar dates and meal slots.')
 heading('Implemented workflow')
@@ -66,7 +70,7 @@ for left, right in [(145, 176), (323, 354)]:
     drawing.add(Polygon([right,75,right-6,79,right-6,71], fillColor=GREEN, strokeColor=GREEN))
 drawing.add(String(250, 15, 'Requests and responses use HTTP locally; hosted deployment requires HTTPS.', textAnchor='middle', fontSize=9, fillColor=MUTED))
 story.append(drawing)
-p('Node runs Express. Public assets come from public/. The dashboard HTML is outside that directory and requires a session. Browser JavaScript calls JSON endpoints and builds user content with textContent. One storage helper serializes record changes and replaces a complete JSON snapshot using a temporary-file rename.')
+p('The stack is Node.js/Express with plain HTML, CSS, and browser JavaScript. Public assets come from public/. The dashboard HTML is outside that directory and requires a session. The browser calls same-origin endpoints using fetch; uploads use FormData. User text is built with textContent. A storage helper serializes changes and replaces the JSON snapshot using a temporary-file rename. No SQL database or runtime AI service is used.')
 
 next_page()
 story.append(paragraph('Data and server structure', 'ReportTitle'))
@@ -79,8 +83,8 @@ table([
     ['Session', 'Stored by express-session/session-file-store under sessions/. It contains the signed-in user ID, CSRF token, and expiry metadata. The browser receives an HttpOnly session cookie.']
 ], [100, 400])
 heading('Input rules')
-p('Names are required, at most 80 characters. Description is at most 240, ingredients 5,000, and instructions 10,000. Preparation is an integer from 1 to 1,440 minutes or unknown. JPEG, PNG, and WebP uploads have a 5 MB limit and a 25-megapixel decode limit. The server decodes and converts valid images to WebP at a maximum 1,600 by 1,600 pixels.')
-p('The planner accepts dates from 2000 through 2100 and breakfast/lunch/dinner slots. Duplicate dish names are allowed. One account has one assignment per date/slot. Moving into an occupied slot replaces the target after browser confirmation. The server enforces the single-slot rule independently of the interface.')
+p('Dish names are required, at most 80 characters. Description is at most 240, ingredients 5,000, and instructions 10,000. Preparation is an integer from 1 to 1,440 minutes or unknown. Passwords require at least 10 characters and at most 72 UTF-8 bytes. Non-animated JPEG, PNG, and WebP uploads have a 5 MB file limit and 25-megapixel decode limit; valid images become WebP at most 1,600 by 1,600 pixels.')
+p('The planner accepts local dates from 2000 through 2100 and breakfast/lunch/dinner slots. Weeks start Monday. Duplicate dish names are allowed. One account has one assignment per date/slot; the server enforces that rule. Moving to an occupied slot asks for replacement confirmation. Missing eating times are never invented for display. A start-time suggestion subtracts preparation minutes from an explicit eating time, including a previous date where needed.')
 heading('Request handlers')
 table([
     ['Endpoint', 'Responsibility'],
@@ -101,23 +105,23 @@ table([
     ['Forged account changes', 'Mutations require the session CSRF token in a header and reject a conflicting Origin. Tests reject missing/incorrect tokens and a foreign origin.'],
     ['Password/session abuse', 'bcrypt hashes use cost 12. Login renews the session; logout destroys it. Cookies are HttpOnly/SameSite=Lax, and Secure in production. Login/registration attempts have rate limits.'],
     ['Unsafe uploads', 'Multer bounds request parts and size. Sharp decodes actual image bytes, strips metadata, and re-encodes. Private generated paths and authenticated file delivery prevent public image access.'],
-    ['Partial or competing writes', 'One queued update changes a cloned snapshot, validates it, writes a temporary file, and renames it. Concurrent-save tests retain all dishes. Invalid stored JSON is preserved on startup failure.']
+    ['Partial or competing writes', 'Queued changes use a cloned, validated snapshot and temporary-file rename. Tests retain concurrent dishes and a single assignment per slot; rejected moves preserve both meals. Corrupt JSON is preserved on startup failure.']
 ], [118, 382])
 heading('Observed test results')
-p('The final recorded Node test run has 13 passing tests including subtests. Coverage includes registration/login, password hashes, session renewal and logout, name-only CRUD, invalid input, image replacement/removal, over-limit uploads, account isolation, concurrent writes, planner moves/replacement, reference cleanup, restart persistence, corrupt JSON, production secure cookies, and date/filter boundaries. JavaScript syntax checks also pass.')
-p('Browser checks cover registration, empty menu, name-only creation, editing, weekly planning, rescheduling, refresh persistence, logout/login, an actual file-picker upload, literal rendering of an HTML attack string, and the missing-estimate filter. Measured widths of 375 and 1,028 pixels had no document overflow. These observations do not establish a real-phone or second-browser test.')
+p('On December 2, all <b>18 automated tests</b> passed, counting subtests; JavaScript syntax checks passed. Coverage includes authentication, authorization, invalid input, uploads and cleanup, JPEG/WebP conversion and metadata removal, SVG/pixel-limit rejection, concurrent writes, failed planner moves, restart persistence, corrupt JSON, secure production cookies, date/filter boundaries, and 72/73-byte Unicode passwords. Tests use isolated data and real local HTTP requests.')
+p('In-app browser checks exercised the complete workflow, actual file selection, literal XSS-payload rendering, and save failure/retry after a server restart. Additional Chrome checks covered login, planning, expired sessions, keyboard dismissal, and widths of 320, 375, 768, and 1,280 pixels with long names and no document overflow. Philippe also reported that his independent tests passed. Physical-phone and hosted HTTPS checks remain unverified; Chrome automated file selection was blocked by extension permission, so upload evidence comes from the in-app browser and server tests.')
 
 next_page()
 story.append(paragraph('AI collaboration and judgment', 'ReportTitle'))
-p('The following examples record actual incomplete output and corrections from this project. Prompt/context wording is paraphrased where stated. Philippe should review each example and be ready to explain the resulting code.')
-heading('Recovery of an incomplete setup')
-p('<b>Prompt/context, paraphrased.</b> Recover the project, verify the recovery note, and complete the first runnable server without overwriting originals. <b>Initial output.</b> The old setup referenced Express and public files, but declared no Express dependency and had an empty public directory. The status note described the setup as missing. <b>Judgment and change.</b> Inspected real files and write access, copied originals with snapshots, installed Express with a lockfile, supplied the referenced files, and verified the HTTP entry point. Historical claims were separated from verified current facts.')
+p('AI assistance was used for substantial code generation, testing, corrections, and report drafting. Philippe directed the scope and independently reviewed the interface. These four examples describe actual defects and verified corrections from the collaboration; prompts below are paraphrased. The longer record is in docs/AI_COLLABORATION_LOG.md and docs/REVIEW_2026-12-02.md.')
 heading('A hidden control still appeared')
 p('<b>Prompt/context.</b> Complete the app and verify its browser workflows. <b>Generated result.</b> A photo-removal label had hidden set, but a later .checkbox-row rule declared display:flex with !important. <b>Observed failure.</b> The checkbox appeared for a dish without a photo. <b>Correction.</b> Put the [hidden] rule after the competing display rules. Reloaded the actual form and verified that the control was absent. The HTML attribute, JavaScript property, and CSS cascade had to agree.')
 heading('Private photo test returned 404')
 p('<b>Prompt/context.</b> Add private photos and verify actual file access with isolated tests. <b>Generated result.</b> sendFile received an absolute path that passed through the hidden temporary test directory. <b>Observed failure.</b> A valid upload saved successfully but its retrieval returned 404. <b>Correction.</b> Passed the validated generated filename with an explicit uploads root. The ownership check remains before delivery. Tests then passed for valid reads, foreign/anonymous rejection, replacement, and removal.')
 heading('Ownership check order in a planner update')
 p('<b>Prompt/context.</b> Verify that another account cannot modify an existing planned meal. <b>Initial result.</b> The update rejected a foreign dish first and returned 400, while the targeted foreign plan should be unavailable to that account. <b>Correction.</b> Check the requested plan ownership before proceeding with its dish reference. The two-account update now returns 404. Additional tests verify moving into an occupied slot leaves exactly one assignment and deleting a dish removes dependent plans.')
+heading('The first partial calendar week was unreachable')
+p('<b>Prompt/context.</b> Test the updated application again after the user review passed. <b>Generated result.</b> Previous-week navigation compared the previous Monday against January 1, 2000. <b>Observed failure.</b> From January 3 the button was disabled, although January 1-2 were valid days in that earlier week. <b>Correction and reason.</b> Compare the previous week\'s last day instead and select January 1 when entering the partial week. Chrome rechecking confirmed navigation reaches the valid days while December 1999 stays disabled. Passing ordinary-date tests had not proved that the range boundary worked.')
 
 next_page()
 story.append(paragraph('Running, limits, and delivery', 'ReportTitle'))
@@ -125,29 +129,29 @@ heading('Local setup')
 p('Requires Node.js 22.9+ and npm. Tested with Node 24.16.0. Run from the project root.')
 story.append(paragraph('npm ci --cache .npm-cache<br/>npm run check<br/>npm test<br/>npm start', 'CodeText'))
 p('Open http://127.0.0.1:3000. If occupied, use PORT=3001 npm start and port 3001. Control+C stops the server. An optional .env file supplies PORT, HOST, DATA_DIR, NODE_ENV, and SESSION_SECRET. Development creates a local secret in ignored private data. Production requires a secret of at least 32 characters.')
-p('For synthetic local data, stop the server, run npm run seed:demo, and restart. It creates demo@mymenu.test with password Demo-menu-2026! only if absent. Those credentials identify development fixtures. New real accounts start with an empty personal collection.')
+p('For synthetic local data, stop the server, run npm run seed:demo, and restart. It creates demo@mymenu.test with password Demo-menu-2026! only if absent. These are local sample credentials. Existing demo data is preserved, so schedule a future meal before presenting if its old plan is past. New accounts start with an empty personal collection.')
 heading('Deployment and operational limits')
-p('render.yaml prepares one Node service with a persistent disk. JSON, sessions, and photos share DATA_DIR on that disk. A Render account and review of paid service/disk charges are still required. Public deployment, hosted restart persistence, and the proposed student pilot have not been verified. No pilot participation, repeat-use rate, or commercial revenue is claimed.')
+p('A Render service/persistent-disk configuration is prepared in render.yaml but has not been deployed. JSON, sessions, and photos would share DATA_DIR on that disk. Hosting was deferred; public HTTPS operation, hosted restart persistence, physical-phone use, and the proposed student pilot remain unverified. No pilot participation, repeat-use result, or revenue is claimed.')
 p('Storage coordinates one Node process. Stop it before demo seeding. Back up database.json and photos together. Interrupted photo/record changes can leave an unused private file. Account recovery and email verification are future work. Planning is manual. Calendars, billing, runtime AI, and nutrition analysis remain outside the course scope.')
-heading('Submission and defense')
-p('Review this report against the final code, verify grader access, push the submitted commit and tag it final, and submit the repository URL and report in Moodle by December 3. Prepare 2-3 slides and rehearse the main workflow, one graceful edge case, and a working security demonstration for the assigned December 8 demo. Philippe still needs to practise explaining the implementation and making a small live change.')
+heading('Delivery references')
+p('GitHub contains the source, setup instructions, development history, and review evidence. The final tag will identify the graded version after approval.' if not args.final else 'GitHub contains the source, setup instructions, development history, and review evidence. The final tag identifies the graded version.')
 heading('Project and technical references')
 for reference in [
-    'CourseProject2026.pdf, sections 2, 4, 5, and 6. Local supplied course assignment.',
+    'CourseProject2026.pdf (Moodle copy supplied December 2), sections 2, 4, 6, and 7. Preserved in docs/references/.',
     'MyMenu Project Final Proposal.pdf and MyMenu_Pitch_Deck_Complete_Final.pdf. Local approved product scope.',
     'Express session and upload documentation: expressjs.com/en/resources/middleware/session/ and expressjs.com/en/resources/middleware/multer/.',
-    'Render Express deployment and disk guidance: render.com/docs/deploy-node-express-app and render.com/docs/disks. Checked December 1, 2026.'
+    'Sharp output/metadata documentation: sharp.pixelplumbing.com/api-output/. Technical documentation checked December 2, 2026.'
 ]:
     story.append(paragraph(escape(reference), 'SmallText'))
 
 def page_decoration(canvas, document):
     canvas.setStrokeColor(colors.HexColor('#dedbd0'))
-    canvas.line(46, 42, 566, 42)
+    canvas.line(56, 42, 556, 42)
     canvas.setFont('Helvetica', 8)
     canvas.setFillColor(MUTED)
-    canvas.drawString(46, 29, 'MyMenu | SOEN 287 | Review draft - verify before submission')
-    canvas.drawRightString(566, 29, str(document.page))
+    canvas.drawString(56, 29, 'MyMenu | SOEN 287 | ' + ('Project report' if args.final else 'Report for review'))
+    canvas.drawRightString(556, 29, str(document.page))
 
-doc = SimpleDocTemplate(str(OUTPUT), pagesize=(612,792), rightMargin=56, leftMargin=56, topMargin=46, bottomMargin=57, title='MyMenu Project Report - Review Draft', author='Philippe Satel')
+doc = SimpleDocTemplate(str(OUTPUT), pagesize=(612,792), rightMargin=56, leftMargin=56, topMargin=46, bottomMargin=57, title='MyMenu Project Report' + ('' if args.final else ' - Review Draft'), author='Philippe Satel')
 doc.build(story, onFirstPage=page_decoration, onLaterPages=page_decoration)
 print(OUTPUT)

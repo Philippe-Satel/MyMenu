@@ -239,3 +239,5 @@ December 1: the local app features are implemented with 13 passing automated tes
 December 2 independent review: fixed stale planner hints, a stale first-dish message, and long-name phone overflow. The expanded suite passes 15 tests; Chrome core checks and multiple viewport widths passed. See REVIEW_2026-12-02.md. Wait for Philippe's own testing before moving to the report or submission.
 
 December 2 second pass: Philippe confirmed his own tests passed. The requested additional AI review fixed partial-first-week navigation at January 1-2, 2000, rechecked prior fixes, and passed the expanded 18-test suite. App review is complete; report review is the next checkpoint. See REVIEW_2026-12-02.md.
+
+December 2 report checkpoint: app review is confirmed complete by Philippe. Refreshed the five-page draft for factual review with 18-test/browser evidence, a clickable repository link, four recorded AI corrections, explicit AI assistance, and accurate pending hosting/pilot limits. Render/text/link verification passed. Await factual feedback before final export and release preparation.
