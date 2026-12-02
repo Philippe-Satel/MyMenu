@@ -44,7 +44,7 @@ Use README.md for setup, ACCEPTANCE.md for checks, DEPLOYMENT.md for hosting and
 
 Moodle submission is CONFIRMED from Philippe's screenshot: "Submitted for grading", matching MyMenu_SOEN287_Philippe_Satel_Final.zip, last modified December 2, 2026 at 6:06 PM, before the December 3 deadline. Source/report/tag/ZIP are frozen and unchanged. Local evidence is retained in ignored output/submission/ and VERIFICATION.json.
 
-Next: prepare three presentation slides for December 8 (product, architecture, hardest implementation problem). Then prepare the demo accounts/data and exact main-workflow/edge-case/security sequence, rehearse an 8-10-minute presentation/demo, and perform the assigned live demo and individual defense. Philippe handles code study separately with his tutor; do not add a study checkpoint. Hosting and the volunteer pilot remain deferred product work. Do not regenerate or replace the submitted ZIP or move the final tag for slide/documentation work.
+Next: prepare three presentation slides for December 8 (product, architecture, hardest implementation problem). Then prepare the demo accounts/data and exact main-workflow/edge-case/security sequence, rehearse a five-minute presentation/demo (4:40 target plus 20-second buffer), and perform the assigned live demo and individual defense. Philippe handles code study separately with his tutor; do not add a study checkpoint. Hosting and the volunteer pilot remain deferred product work. Do not regenerate or replace the submitted ZIP or move the final tag for slide/documentation work.
 
 ## Independent report recheck - December 2
 
@@ -63,3 +63,7 @@ The next action is Philippe's Moodle upload, followed by the completed-submissio
 ## Moodle confirmation - December 2
 
 Philippe confirmed submission and supplied the Moodle screenshot. Visible status: Submitted for grading; file: MyMenu_SOEN287_Philippe_Satel_Final.zip; last modified: Wednesday, December 2, 2026, 6:06 PM. The page states submission was 1 day 5 hours early. Code/report submission is complete; slides, demo preparation/rehearsal, and the December 8 demo/defense remain. This overrides earlier pending-Moodle handoff notes, which are historical. The submitted ZIP and final tag remain unchanged.
+
+## Presentation timing confirmed - December 2
+
+Philippe confirmed a strict FIVE-minute presentation/demo and asked to keep it short and application-focused. Next deliverable: three minimal slides with a short timed speaking/click script. Spend about 3:30 showing the app, 0:20 introducing the product, and 0:50 on architecture/challenge/closing, leaving 0:20 buffer. Include no prepared code walkthrough. Do not assume or promise which questions the instructor will ask. Personal tutor preparation remains separate. No more information is needed from Philippe to begin the slides; he reviews the concise result next. This overrides older 8-10-minute preparation notes and preserves the submitted ZIP/final tag.

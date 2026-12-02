@@ -86,7 +86,7 @@ Finished when the slides match the submitted app and are ready for the December 
 
 Prepare representative local dishes with and without photos, known and unknown preparation estimates, and planned meals. Keep two accounts available for the isolation demonstration. Before each rehearsal, schedule a meal later that day or on a future date so the next-meal preview is meaningful. The initial demo seed does not automatically renew an existing account's old plans.
 
-Practise explaining selected functions and making a small change in a practice copy or branch. Rehearse within the course's approximately 8-10 minutes. Show the main workflow, a gracefully handled edge case, and one working security measure, along with the slides and explanation. Suggested examples are a name-only dish/missing estimate and rejected cross-account record access.
+Philippe confirmed a five-minute presentation/demo slot. Rehearse a brief product introduction, the main app workflow, one brief edge/security example, and a very short architecture/problem summary. Keep prepared code walkthroughs out of the talk; his tutor preparation remains separate. Aim to finish within 4 minutes 40 seconds to retain 20 seconds for transitions. Suggested compact examples are a name-only dish/missing estimate and a quick account-isolation demonstration.
 
 Finished when the entire sequence works reliably and fits the allotted time.
 
@@ -131,7 +131,13 @@ December 2 screenshot confirms Submitted for grading, with MyMenu_SOEN287_Philip
 
 1. AI prepares three slides; Philippe reviews them. Topics: product/users/main workflow, browser-Express-private-file architecture, and the hardest implementation problem with an actual correction/security measure.
 2. AI prepares the demo sequence and sample-data checklist; Philippe confirms it runs on the laptop. Show the main workflow, one graceful edge case, and one security measure using separate demo accounts. Schedule a future meal before the demo so the preview is meaningful.
-3. Rehearse the slides and live workflow within approximately 8-10 minutes. Check local startup, sample photos/data, and offline copies of the slides. Tutor-led personal preparation remains separate.
-4. December 8: present the slides, run the demo, answer the instructor's questions, and perform the requested small code change. Use a practice copy/branch for rehearsal changes and preserve the graded final tag.
+3. Rehearse the slides and live workflow within five minutes total, aiming for 4:40 plus a 20-second transition buffer. Check local startup, sample photos/data, and offline copies of the slides. Tutor-led personal preparation remains separate.
+4. December 8: present the slides, run the demo, answer any questions the instructor actually asks. The prepared five-minute talk focuses on the application. Use a practice copy/branch for rehearsal changes and preserve the graded final tag.
 
 The course roadmap ends after that demo/defense. Online hosting and the proposed volunteer pilot remain later product work, as already deferred. No more code/report upload is planned unless Moodle/instructor instructions require a correction.
+
+## Confirmed five-minute presentation constraint
+
+Philippe explicitly confirmed that he will speak for FIVE minutes only. This supersedes the generic 8-10-minute timing in the handout and older roadmap notes for our prepared presentation. He expects an application presentation; do not promise that the instructor will or will not ask code questions. Do not add a code walkthrough or study checkpoint to the prepared talk.
+
+Prepare three very light slides: product, simple architecture, and one implementation challenge. Show the app for most of the slot. Budget: 0:00-0:20 product introduction; 0:20-3:50 app demo; 3:50-4:40 short architecture/challenge/closing; 4:40-5:00 transition buffer. This is the entire presentation/demo, not five minutes of slides followed by a separate demo. Preload demo data and avoid slow setup actions. Next: prepare the concise slide deck and short click-by-click speaking script, then Philippe reviews it and runs one timed rehearsal. The submitted ZIP and final tag stay unchanged.

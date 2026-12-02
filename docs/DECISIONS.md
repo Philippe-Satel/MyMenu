@@ -60,3 +60,8 @@ Philippe approved all five report pages. Proceed with the roadmap's final export
 ## December 2, 2026 - Moodle receipt and presentation phase
 
 The user supplied proof of Submitted for grading for the exact ZIP filename. Record code/report submission as complete and retain the screenshot only in ignored local output. Do not replace the submitted package or move the final tag. Remaining course steps are slides, demo setup, rehearsal, and the assigned December 8 demo/defense. Tutor study remains outside the shared roadmap; hosting/pilot remain deferred.
+
+
+## December 2, 2026 - five-minute presentation/demo
+
+User confirmed a strict five-minute presentation and requested minimal information. The prepared talk is app-focused, with three brief slides and a 4:40 target plus 20-second transition buffer. Do not allocate five minutes to slides in addition to a demo, and do not add a prepared code walkthrough. Actual instructor questions cannot be predicted. Tutor preparation is separate; the submitted release stays frozen.
