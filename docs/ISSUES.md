@@ -16,3 +16,8 @@ The intended local application features are implemented and verified. Submission
 ## Final submission handoff update
 
 Philippe approved the report. The final PDF, public repository access, published final tag, and clean exact-tag ZIP are ready and verified. Fresh-package syntax checks and all 18 tests passed. No code/report review or release-preparation blocker remains. Await Philippe's actual Moodle upload confirmation before marking submission complete; then prepare the December 8 slides. See CURRENT_STATUS.md and output/submission/VERIFICATION.json. The final tag remains frozen while subsequent main-branch documentation or slides are added.
+
+
+## Moodle submission confirmed
+
+The December 2 screenshot shows Submitted for grading, matching the prepared ZIP, last modified at 6:06 PM. The code/report upload is complete. Remaining course work: three slides, demo setup/sequence, timed rehearsal, and December 8 demo/defense. Hosting/pilot remain deferred. Earlier pending-upload notes are historical; preserve the existing final tag and submitted ZIP.

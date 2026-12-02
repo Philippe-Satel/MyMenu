@@ -55,3 +55,8 @@ Philippe reported all his refreshed-app tests passed and asked for another AI re
 ## December 2, 2026 - report approved and final release authorized
 
 Philippe approved all five report pages. Proceed with the roadmap's final export, grader-access verification, release tag, and clean ZIP. Final PDF retains approved content while replacing draft labels and making the final-tag label clickable. Public GitHub access is verified anonymously. Package committed files from the final reference; preserve original/draft files in the repository but omit them and all runtime/private data from the upload ZIP. Require exact source/report hash checks against the tested candidate before handoff. Actual Moodle submission awaits Philippe's upload and confirmation.
+
+
+## December 2, 2026 - Moodle receipt and presentation phase
+
+The user supplied proof of Submitted for grading for the exact ZIP filename. Record code/report submission as complete and retain the screenshot only in ignored local output. Do not replace the submitted package or move the final tag. Remaining course steps are slides, demo setup, rehearsal, and the assigned December 8 demo/defense. Tutor study remains outside the shared roadmap; hosting/pilot remain deferred.

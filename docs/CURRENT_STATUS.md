@@ -36,13 +36,15 @@ Philippe explicitly approved pushing the completed project to the configured Git
 - Philippe explicitly deferred hosting until a later session together. No public URL has been deployed or public persistence verified. The prepared Render configuration is for later review.
 - Complete the proposed volunteer pilot and record actual observations. No tester participation or return-use results are claimed.
 - Prepare/review 2-3 presentation slides, rehearse the December 8 defense, and practise a small live change.
-- Public repository access is verified anonymously. Finish the final-tag/archive identity checks and have Philippe upload the clean ZIP, then confirm Moodle receipt by December 3 at 11:55 PM.
+- Public repository access, final tag, archive identity, and Moodle receipt are verified. The screenshot shows Submitted for grading with the correct ZIP.
 
 Use README.md for setup, ACCEPTANCE.md for checks, DEPLOYMENT.md for hosting and backups, and DEMO.md for the local demo and final delivery steps.
 
 ## Current checkpoint
 
-Philippe approved the five-page report. Final PDF is exported and checked. GitHub is public and anonymously accessible. A fresh extracted candidate passed dependency installation, syntax checks, all 18 tests, normal startup, route checks, and demo seeding/login. Release preparation now freezes the reviewed commit under the final tag and creates the clean ZIP from that exact reference. Verify remote tag/manifest/runtime hashes before handoff; instructions are in SUBMISSION.md and docs/SUBMISSION_CHECKS.md. Then Philippe uploads output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip in Moodle and returns the completed-submission confirmation. Do not claim actual Moodle submission until that confirmation arrives. After submission, presentation slides are the next course deliverable. Hosting remains deferred; code study stays separate with his tutor.
+Moodle submission is CONFIRMED from Philippe's screenshot: "Submitted for grading", matching MyMenu_SOEN287_Philippe_Satel_Final.zip, last modified December 2, 2026 at 6:06 PM, before the December 3 deadline. Source/report/tag/ZIP are frozen and unchanged. Local evidence is retained in ignored output/submission/ and VERIFICATION.json.
+
+Next: prepare three presentation slides for December 8 (product, architecture, hardest implementation problem). Then prepare the demo accounts/data and exact main-workflow/edge-case/security sequence, rehearse an 8-10-minute presentation/demo, and perform the assigned live demo and individual defense. Philippe handles code study separately with his tutor; do not add a study checkpoint. Hosting and the volunteer pilot remain deferred product work. Do not regenerate or replace the submitted ZIP or move the final tag for slide/documentation work.
 
 ## Independent report recheck - December 2
 
@@ -57,3 +59,7 @@ Philippe said, "oh ok, the 5 pages are good." This resolves the earlier pending 
 The final tag is published at https://github.com/Philippe-Satel/MyMenu/tree/final and points to `eca9f3d8230f3d4dd6139caa220c440973d0452c`. Anonymous GitHub tag and raw final-PDF requests returned HTTP 200; the published PDF is byte-identical to the approved local final PDF. Ready archive: `output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip` (575,921 bytes, 45 entries). Its source manifest matches the final tag; all 31 tested runtime/config/test/report file hashes match the fresh verified candidate. Full local check record: output/submission/VERIFICATION.json. Archive SHA-256: `ae29f868f91834f23e918a05ae26854d5b9fa242483292e2f2531a15f91c6432`.
 
 The next action is Philippe's Moodle upload, followed by the completed-submission status screenshot. Upload the ZIP as agreed, save changes, and complete any separate submit/confirmation action shown by Moodle before December 3 at 11:55 PM. The PDF is already inside the ZIP at MyMenu/output/pdf/MyMenu_Project_Report.pdf; use a separate PDF upload only if Moodle requires one. Actual Moodle submission is NOT yet confirmed. Keep the final tag unchanged. Later main-branch documentation/slides can advance without moving the graded tag. After upload confirmation, prepare the 2-3 demo slides for December 8.
+
+## Moodle confirmation - December 2
+
+Philippe confirmed submission and supplied the Moodle screenshot. Visible status: Submitted for grading; file: MyMenu_SOEN287_Philippe_Satel_Final.zip; last modified: Wednesday, December 2, 2026, 6:06 PM. The page states submission was 1 day 5 hours early. Code/report submission is complete; slides, demo preparation/rehearsal, and the December 8 demo/defense remain. This overrides earlier pending-Moodle handoff notes, which are historical. The submitted ZIP and final tag remain unchanged.

@@ -1,6 +1,6 @@
 # MyMenu final steps and submission checklist
 
-Updated December 2, 2026. Follow these steps in order. Submission is December 3 at 11:55 PM as shown in Moodle, and Philippe's assigned demo is December 8. The December 2 screenshot confirms the deadline and asks for the final report. Philippe chose a ZIP containing the source, reviewed PDF, setup instructions, and repository links; adjust only if Moodle rejects that format. The app is implemented and pushed. The final report is approved and exported. App/report reviews are complete; release/archive verification and Moodle submission are the active delivery steps. Philippe will handle code study with his private tutor. Our shared checkpoints focus on app review, fixes, the report, and submission.
+Updated December 2, 2026. Follow these steps in order. Submission is December 3 at 11:55 PM as shown in Moodle, and Philippe's assigned demo is December 8. The December 2 screenshot confirms the deadline and asks for the final report. Philippe chose a ZIP containing the source, reviewed PDF, setup instructions, and repository links; adjust only if Moodle rejects that format. The app is implemented and pushed. The report, release, and ZIP are verified and Moodle submission is confirmed. Presentation preparation for December 8 is the active step. Philippe will handle code study with his private tutor. Our shared checkpoints focus on app review, fixes, the report, and submission.
 
 ## 1. Use the agreed submission package
 
@@ -123,4 +123,15 @@ Use output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip, built from the fi
 
 ## Release verification complete - December 2
 
-Approved final PDF, anonymous public GitHub access, published final tag, fresh-package checks, and archive identity verification are complete. The tag points to `eca9f3d8230f3d4dd6139caa220c440973d0452c`. The ready archive is output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip; output/submission/VERIFICATION.json records byte size, file count, checksums, and remote checks. Steps 1-6 are complete for the code/report handoff. Step 7, Moodle upload and its final confirmation, is the current user action. Presentation steps remain afterwards; deferred hosting/pilot work is unchanged.
+Approved final PDF, anonymous public GitHub access, published final tag, fresh-package checks, and archive identity verification are complete. The tag points to `eca9f3d8230f3d4dd6139caa220c440973d0452c`. The ready archive is output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip; output/submission/VERIFICATION.json records byte size, file count, checksums, and remote checks. Steps 1-6 are complete for the code/report handoff. Step 7 has since been confirmed complete by Philippe's Moodle screenshot. Presentation steps remain afterwards; deferred hosting/pilot work is unchanged.
+
+## Submission confirmed; remaining course roadmap
+
+December 2 screenshot confirms Submitted for grading, with MyMenu_SOEN287_Philippe_Satel_Final.zip, last modified at 6:06 PM. Steps 1-7 are complete. Preserve the submitted ZIP and final tag. Submission proof is local in ignored output/submission/; do not publish the Moodle screenshot to GitHub.
+
+1. AI prepares three slides; Philippe reviews them. Topics: product/users/main workflow, browser-Express-private-file architecture, and the hardest implementation problem with an actual correction/security measure.
+2. AI prepares the demo sequence and sample-data checklist; Philippe confirms it runs on the laptop. Show the main workflow, one graceful edge case, and one security measure using separate demo accounts. Schedule a future meal before the demo so the preview is meaningful.
+3. Rehearse the slides and live workflow within approximately 8-10 minutes. Check local startup, sample photos/data, and offline copies of the slides. Tutor-led personal preparation remains separate.
+4. December 8: present the slides, run the demo, answer the instructor's questions, and perform the requested small code change. Use a practice copy/branch for rehearsal changes and preserve the graded final tag.
+
+The course roadmap ends after that demo/defense. Online hosting and the proposed volunteer pilot remain later product work, as already deferred. No more code/report upload is planned unless Moodle/instructor instructions require a correction.
