@@ -17,7 +17,7 @@ Philippe's Moodle screenshot confirms submission is December 3 at 11:55 PM; his 
 ## Verification
 
 - All JavaScript syntax checks pass.
-- 15 automated tests pass after the December 2 independent review, including expanded invalid-input, upload cleanup, assignment removal, and login rate-limit cases. See ACCEPTANCE.md and REVIEW_2026-12-02.md for coverage and limits.
+- 18 automated tests pass after the second December 2 review, including image-format/pixel/metadata checks, failed and concurrent planner edits, date limits, and Unicode password boundaries. See ACCEPTANCE.md and REVIEW_2026-12-02.md for coverage and limits.
 - December 2: cloned the pushed repository into an isolated ignored folder, installed dependencies with npm ci, passed syntax checks and all 13 tests, and started the clone through npm start on port 3002. Public page and health endpoint returned HTTP 200. Stopped and removed the verification clone afterwards. Installation reported zero vulnerabilities at that time.
 - Browser-tested public navigation, registration, empty menu, name-only creation, editing, planning, rescheduling, refresh, login/logout, unknown-time filtering, safe literal rendering of an HTML payload, and real file-picker upload/display.
 - Measured document widths match viewport widths at 375px and 1028px; temporary overrides were reset. No captured browser warnings/errors. Screenshot exports in this in-app browser can clip the right edge, so they are limited review aids.
@@ -42,4 +42,4 @@ Use README.md for setup, ACCEPTANCE.md for checks, DEPLOYMENT.md for hosting and
 
 ## Current checkpoint
 
-Independent app review is complete: fixed the stale planner cooking hint, the first-dish empty-state message, and unbroken-name phone overflow. All 15 tests pass and the fixes were rechecked in browsers. The isolated review server/data were removed; refresh the normal app to load the browser fixes. WAIT for Philippe's own tests and address any findings before moving to the report, release tag, or submission. Philippe chose a ZIP with links inside the report/README; do not block on another Moodle screenshot. Code study is handled separately with his tutor. Follow DEMO.md.
+Philippe reported that all his refreshed-app checks passed, then requested a second independent review. That pass is complete: fixed navigation back to January 1-2, 2000, rechecked the earlier three fixes and responsive layouts, and passed all 18 automated tests. Review servers and synthetic data were removed. Refresh the regular app for the latest calendar fix. The next checkpoint is report review/finalization, including updating its old 13-test claim. No final tag or submission has been created. ZIP packaging with links inside the report/README is agreed; code study is handled separately with his tutor. Follow DEMO.md.

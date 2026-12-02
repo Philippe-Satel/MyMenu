@@ -153,6 +153,37 @@ test('Complete account, dish, upload, planning, and persistence workflow', async
       assert.equal((await alice.request('/api/menu')).data.dishes.length, 6);
     });
 
+    await t.test('JPEG and WebP uploads are normalized; SVG, missing photos, and excessive pixels are handled', async () => {
+      const before = (await alice.request('/api/menu')).data;
+      for (const format of ['jpeg', 'webp']) {
+        const image = await sharp({ create: { width: 32, height: 24, channels: 3, background: '#28533f' } }).withMetadata()[format]().toBuffer();
+        const form = new FormData();
+        form.set('name', `Review ${format}`);
+        form.set('photo', new Blob([image], { type: `image/${format}` }), `test.${format}`);
+        const created = await alice.request('/api/dishes', 'POST', form);
+        assert.equal(created.status, 201);
+        const response = await alice.request(created.data.dish.photoUrl);
+        const metadata = await sharp(Buffer.from(response.data)).metadata();
+        assert.equal(metadata.format, 'webp');
+        assert.equal(metadata.exif, undefined);
+        const saved = app.locals.store.read().dishes.find(item => item.id === created.data.dish.id);
+        await fs.unlink(path.join(directory, 'photos', saved.photo));
+        const missing = await alice.request(created.data.dish.photoUrl);
+        assert.equal(missing.status, 404);
+        assert.match(missing.data.error, /Photo unavailable/);
+        assert.equal((await alice.request(`/api/dishes/${saved.id}`, 'DELETE')).status, 200);
+      }
+      const oversized = await sharp({ create: { width: 5001, height: 5000, channels: 3, background: '#28533f' } }).png().toBuffer();
+      for (const bytes of [Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="2" height="2"/></svg>'), oversized]) {
+        const form = new FormData();
+        form.set('name', 'Reject disguised or oversized image');
+        form.set('photo', new Blob([bytes], { type: 'image/png' }), 'looks-safe.png');
+        assert.equal((await alice.request('/api/dishes', 'POST', form)).status, 400);
+      }
+      assert.deepEqual((await alice.request('/api/menu')).data, before);
+      assert.equal((await fs.readdir(path.join(directory, 'photos'))).length, 0);
+    });
+
     await t.test('Planner validates dates and ownership, then moves or replaces one slot', async () => {
       const fields = { date: '2026-12-08', slot: 'dinner', dishId: dish.id, eatingTime: '00:10' };
       for (const invalid of [{ date: '2026-02-30' }, { date: '1900-01-01' }, { slot: 'snack' }, { eatingTime: '25:00' }, { dishId: 'missing' }]) {
@@ -189,6 +220,31 @@ test('Complete account, dish, upload, planning, and persistence workflow', async
       assert.equal((await alice.request(`/api/dishes/${created.data.dish.id}`, 'DELETE')).status, 200);
       assert.equal((await fs.readdir(path.join(directory, 'photos'))).length, 0);
       assert.equal((await alice.request(created.data.dish.photoUrl)).status, 404);
+    });
+
+    await t.test('Rejected moves preserve both meals and concurrent slot saves leave one assignment', async () => {
+      const before = (await alice.request('/api/menu')).data;
+      const fields = { date: '2026-12-10', slot: 'breakfast', dishId: photoDish.id, eatingTime: '' };
+      const target = await alice.request('/api/plans', 'PUT', fields);
+      assert.equal(target.status, 200);
+      const withTarget = (await alice.request('/api/menu')).data;
+      const failed = await alice.request(`/api/plans/${plan.id}`, 'PUT', { ...fields, dishId: 'missing-dish' });
+      assert.equal(failed.status, 400);
+      assert.deepEqual((await alice.request('/api/menu')).data, withTarget);
+      for (const date of ['1999-12-31', '2101-01-01', '2100-02-29', '2026-04-31']) {
+        assert.equal((await alice.request('/api/plans', 'PUT', { ...fields, date })).status, 400);
+      }
+      for (const date of ['2000-01-01', '2000-02-29', '2100-12-31']) {
+        const created = await alice.request('/api/plans', 'PUT', { ...fields, date });
+        assert.equal(created.status, 200);
+        assert.equal((await alice.request(`/api/plans/${created.data.plan.id}`, 'DELETE')).status, 200);
+      }
+      const responses = await Promise.all([dish.id, photoDish.id, dish.id].map(dishId => alice.request('/api/plans', 'PUT', { ...fields, dishId })));
+      assert.ok(responses.every(result => result.status === 200));
+      assert.equal(new Set(responses.map(result => result.data.plan.id)).size, 1);
+      assert.equal((await alice.request('/api/menu')).data.plans.filter(item => item.date === fields.date && item.slot === fields.slot).length, 1);
+      assert.equal((await alice.request(`/api/plans/${target.data.plan.id}`, 'DELETE')).status, 200);
+      assert.deepEqual((await alice.request('/api/menu')).data, before);
     });
 
     await t.test('Forged changes and malformed JSON fail without crashing', async () => {
@@ -233,6 +289,22 @@ test('Complete account, dish, upload, planning, and persistence workflow', async
       assert.match(result.data.error, /Too many login attempts/);
       assert.equal((await alice.request('/health')).status, 200);
       assert.equal((await alice.request('/api/menu')).status, 200);
+    });
+
+    await t.test('Password UTF-8 byte boundaries and case-normalized login work', async () => {
+      const account = client();
+      await account.request('/api/auth');
+      const password = 'é'.repeat(36);
+      assert.equal(Buffer.byteLength(password, 'utf8'), 72);
+      assert.equal((await account.request('/api/auth/register', 'POST', { email: 'unicode@example.com', password: `${password}a` })).status, 400);
+      assert.equal((await account.request('/api/auth/register', 'POST', { email: 'unicode@example.com', password })).status, 201);
+      await account.request('/api/auth/logout', 'POST');
+      await account.request('/api/auth');
+      // Use a fresh app instance because the preceding rate-limit test deliberately exhausted its IP bucket.
+      await stop();
+      await start();
+      assert.equal((await account.request('/api/auth/login', 'POST', { email: ' UNICODE@EXAMPLE.COM ', password })).status, 200);
+      assert.equal((await account.request('/api/menu')).data.dishes.length, 0);
     });
   } finally {
     await stop();

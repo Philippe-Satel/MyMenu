@@ -1,6 +1,6 @@
 # Remaining work - December 2, 2026
 
-The intended local application features are implemented and verified. Submission is December 3; Philippe's assigned demo is December 8. The December 2 independent review fixed three display/state bugs and passed all 15 tests; see REVIEW_2026-12-02.md. Await Philippe's own testing before advancing.
+The intended local application features are implemented and verified. Submission is December 3; Philippe's assigned demo is December 8. Both December 2 AI passes and Philippe's own review are complete. Four display/state/calendar bugs were fixed in total and all 18 tests pass; see REVIEW_2026-12-02.md. Report review is next.
 
 - Philippe should review the app and five-page report draft.
 - Philippe explicitly deferred hosting until a later session together. Deployment configuration is prepared. That later session needs an authorized account, review of charges, and hosted persistence checks.

@@ -1,10 +1,10 @@
 # Acceptance evidence - updated December 2, 2026
 
-The independent December 2 review is recorded in REVIEW_2026-12-02.md. It found and fixed a stale planner hint, a stale empty-state message, and long-name phone overflow. The expanded suite now passes 15 tests. Core workflows were checked in the in-app browser, with additional Chrome login/planner/session/keyboard/layout checks. Await Philippe's own results before proceeding to the report or submission.
+The independent December 2 review is recorded in REVIEW_2026-12-02.md. It found and fixed a stale planner hint, a stale empty-state message, and long-name phone overflow. The expanded suite now passes 18 tests after a second pass that also corrected navigation to January 1-2, 2000. Core workflows were checked in the in-app browser, with additional Chrome login/planner/session/keyboard/layout checks. Philippe has since reported that his own refreshed-app tests passed, and the requested second AI pass also passed. App review is complete; report review is next.
 
 ## Automated checks
 
-Run `npm run check` for JavaScript syntax and `npm test` for the meaningful application regressions. Tests create isolated temporary data under tests/.runtime-*, use temporary localhost ports, and remove their own data. They do not edit your real accounts or menu. The integrated suite currently has 15 passing tests, counting its subtests. Reinstallation from the project-local offline cache succeeded on December 1. Earlier on December 2, a fresh clone of the then-pushed GitHub repository also passed `npm ci --cache .npm-cache --no-fund`, syntax checks, the earlier 13-test suite, and the normal npm start entry point. Its public page and health endpoint returned HTTP 200 on an isolated port. The verification server and clone were then removed.
+Run `npm run check` for JavaScript syntax and `npm test` for the meaningful application regressions. Tests create isolated temporary data under tests/.runtime-*, use temporary localhost ports, and remove their own data. They do not edit your real accounts or menu. The integrated suite currently has 18 passing tests, counting its subtests. Reinstallation from the project-local offline cache succeeded on December 1. Earlier on December 2, a fresh clone of the then-pushed GitHub repository also passed `npm ci --cache .npm-cache --no-fund`, syntax checks, the earlier 13-test suite, and the normal npm start entry point. Its public page and health endpoint returned HTTP 200 on an isolated port. The verification server and clone were then removed.
 
 Covered by tests:
 
@@ -18,6 +18,7 @@ Covered by tests:
 - CSRF token and origin checks, malformed JSON, application availability after rejected input.
 - Saved accounts, sessions, dishes, and plans survive creation of a new app instance using the same data directory.
 - Invalid stored JSON is preserved and causes a diagnostic startup failure.
+- Additional second-pass checks cover JPEG/WebP metadata removal, SVG and excessive pixel rejection, graceful missing photos, failed planner moves retaining both meals, same-slot concurrent saves, supported date limits, and 72/73-byte Unicode password boundaries.
 - Production startup requires a configured secret; an HTTPS-proxy request receives Secure/HttpOnly cookies and HSTS.
 - Local calendar/year/week boundaries, missing estimates/times, previous-day cooking start, past/future and untimed next-meal selection, filter thresholds at 30 and 60.
 

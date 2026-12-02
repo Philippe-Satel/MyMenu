@@ -12,7 +12,7 @@ Finished for planning purposes. The archive is prepared after app/report review 
 
 ## 2. Review the complete app
 
-AI review: completed December 2 after three fixes, 15 passing automated tests, in-app workflows, and additional Chrome checks. See REVIEW_2026-12-02.md for evidence and limits. Philippe explicitly asked the AI to wait for his own results before advancing. The unchecked list below is his independent review. Refresh the app to load the browser fixes.
+App review complete: Philippe reported that all his refreshed-app checks passed. His requested second AI pass found and corrected a partial-first-week navigation bug, rechecked the earlier three fixes, and passed all 18 tests. See REVIEW_2026-12-02.md for evidence and limits. The list below records the review scope, not another required full retest. Refresh the app for the latest calendar fix. Report review is next.
 
 Philippe opens http://127.0.0.1:3000. For examples, use demo@mymenu.test with password Demo-menu-2026!. Create separate test accounts to check registration and an initially empty personal menu.
 
@@ -36,7 +36,7 @@ Finished when Philippe has completed the review and sent either a bug list or co
 
 ## 3. Fix review findings
 
-The AI reproduces each reported issue, implements the fix, checks the affected workflow, runs relevant automated checks, and pushes the fixes. Philippe retries the reported actions. Current verification includes 15 passing automated tests and browser rechecks. The earlier December 2 fresh-clone install/test/start passed the then-current 13-test suite.
+The AI reproduces each reported issue, implements the fix, checks the affected workflow, runs relevant automated checks, and pushes the fixes. Philippe retries the reported actions. Current verification includes 18 passing automated tests and browser rechecks. The earlier December 2 fresh-clone install/test/start passed the then-current 13-test suite.
 
 Finished when the reported issues are resolved or any unavoidable limitation is recorded accurately in the final report.
 

@@ -154,7 +154,8 @@ function renderPlanner() {
   const last = addDays(currentWeek, 6);
   const format = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   document.querySelector('#week-label').textContent = `${format.format(currentWeek)} – ${format.format(last)}`;
-  document.querySelector('#previous-week').disabled = dateKey(addDays(currentWeek, -7)) < '2000-01-01';
+  // The first supported week starts in 1999 but still includes January 1-2, 2000.
+  document.querySelector('#previous-week').disabled = dateKey(addDays(currentWeek, -1)) < '2000-01-01';
   document.querySelector('#next-week').disabled = dateKey(addDays(currentWeek, 7)) > '2100-12-31';
   const picker = document.querySelector('#day-picker');
   picker.replaceChildren();
@@ -380,7 +381,8 @@ for (const [id, days] of [['previous-week', -7], ['next-week', 7]]) {
   document.querySelector(`#${id}`).addEventListener('click', () => {
     if (busy) return;
     currentWeek = addDays(currentWeek, days);
-    selectDay(dateKey(currentWeek));
+    const firstDay = dateKey(currentWeek);
+    selectDay(firstDay < '2000-01-01' ? '2000-01-01' : firstDay);
   });
 }
 document.querySelector('#today-button').addEventListener('click', () => {

@@ -37,3 +37,10 @@ Judgment: the larger prototype's localStorage workflows do not establish private
 Another observed correction: the recovered Express listen callback printed a success URL even when the sandbox rejected the socket. Changed the success message to Node's `listening` event so it only appears when the server actually starts.
 
 Verification limits: Philippe's review and understanding are pending. This is an authentic recorded correction, not yet a student-selected final-report example. Screenshot exports were clipped; successful DOM width checks are recorded separately rather than claiming full visual proof.
+
+
+## December 2, 2026 - second review after Philippe's passing tests
+
+User request: "i refreshed and re tested everything and all passed on my end ... go on and test again in this updated version."
+
+Rechecked the updated version with isolated data and expanded the automated suite from 15 to 18 tests for additional image formats/limits, transaction rollback/concurrent slot saves, supported dates, and Unicode passwords. All passed. Browser testing found an off-by-one-week boundary: the previous Monday was outside the supported range even though the last two days of that week were valid. Changed the navigation bound to use the previous week's last day and clamped the selected date to January 1, 2000. Reproduced the exact browser sequence to verify the correction, rechecked the earlier fixes and responsive widths, and recorded the evidence in REVIEW_2026-12-02.md. No features were added or private data altered. App review is now complete; the report remains a later checkpoint.
