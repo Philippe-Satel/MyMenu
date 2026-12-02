@@ -120,3 +120,7 @@ Source: docs/references/CourseProject2026_Moodle_2026-12-02.pdf, sections 6.1-6.
 ## Active upload handoff
 
 Use output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip, built from the final tag after release verification. It contains one MyMenu folder with the final report at output/pdf/MyMenu_Project_Report.pdf, runnable source, README/SUBMISSION instructions, reference documents, and verification records. Repository and final-tag links are inside the README, submission note, and PDF. Upload this ZIP through Add submission, complete Moodle's save/submit confirmations, and return a screenshot of the resulting completed-submission status. The ZIP is the intended upload; use the standalone final PDF only if Moodle explicitly requires it separately. The exact archive is checked against its source tag before delivery.
+
+## Release verification complete - December 2
+
+Approved final PDF, anonymous public GitHub access, published final tag, fresh-package checks, and archive identity verification are complete. The tag points to `eca9f3d8230f3d4dd6139caa220c440973d0452c`. The ready archive is output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip; output/submission/VERIFICATION.json records byte size, file count, checksums, and remote checks. Steps 1-6 are complete for the code/report handoff. Step 7, Moodle upload and its final confirmation, is the current user action. Presentation steps remain afterwards; deferred hosting/pilot work is unchanged.

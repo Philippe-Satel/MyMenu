@@ -11,3 +11,8 @@ The intended local application features are implemented and verified. Submission
 - Operational limit: one Node process per DATA_DIR. Stop it before CLI seeding or manual data maintenance.
 - A crash between photo writing and record commit, or failed cleanup, can leave an unused private file. Keep private backups and do not expose DATA_DIR.
 - In-app screenshot exports may crop the right edge. Use the live interface and recorded DOM measurements when reviewing responsiveness.
+
+
+## Final submission handoff update
+
+Philippe approved the report. The final PDF, public repository access, published final tag, and clean exact-tag ZIP are ready and verified. Fresh-package syntax checks and all 18 tests passed. No code/report review or release-preparation blocker remains. Await Philippe's actual Moodle upload confirmation before marking submission complete; then prepare the December 8 slides. See CURRENT_STATUS.md and output/submission/VERIFICATION.json. The final tag remains frozen while subsequent main-branch documentation or slides are added.

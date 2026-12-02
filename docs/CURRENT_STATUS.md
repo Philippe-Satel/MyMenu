@@ -51,3 +51,9 @@ At Philippe's request, rechecked the unchanged five-page draft against the Moodl
 ## Report approved and release verification - December 2
 
 Philippe said, "oh ok, the 5 pages are good." This resolves the earlier pending approval. The final report was exported with content comparison and five-page visual verification. Public GitHub access returned HTTP 200 without authentication and private=false. The clean candidate ZIP installed and passed all 18 tests and normal startup/demo checks; final-tag publication and archive identity are the release handoff checks. Moodle upload remains a human step.
+
+## Published release handoff - December 2
+
+The final tag is published at https://github.com/Philippe-Satel/MyMenu/tree/final and points to `eca9f3d8230f3d4dd6139caa220c440973d0452c`. Anonymous GitHub tag and raw final-PDF requests returned HTTP 200; the published PDF is byte-identical to the approved local final PDF. Ready archive: `output/submission/MyMenu_SOEN287_Philippe_Satel_Final.zip` (575,921 bytes, 45 entries). Its source manifest matches the final tag; all 31 tested runtime/config/test/report file hashes match the fresh verified candidate. Full local check record: output/submission/VERIFICATION.json. Archive SHA-256: `ae29f868f91834f23e918a05ae26854d5b9fa242483292e2f2531a15f91c6432`.
+
+The next action is Philippe's Moodle upload, followed by the completed-submission status screenshot. Upload the ZIP as agreed, save changes, and complete any separate submit/confirmation action shown by Moodle before December 3 at 11:55 PM. The PDF is already inside the ZIP at MyMenu/output/pdf/MyMenu_Project_Report.pdf; use a separate PDF upload only if Moodle requires one. Actual Moodle submission is NOT yet confirmed. Keep the final tag unchanged. Later main-branch documentation/slides can advance without moving the graded tag. After upload confirmation, prepare the 2-3 demo slides for December 8.
